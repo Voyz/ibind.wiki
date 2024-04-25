@@ -7,11 +7,11 @@ IBind can be configured through two manners:
 
 `IbkrClient` and `IbkrWsClient` have three common settings that can be configured through their constructor parameters:
 
-* Account ID
-* URL
-* CAcerts
+* [Account ID](#account-id-configuration)
+* [URL](#url-configuration)
+* [CAcert](#cacert-configuration)
 
-### Account ID configuration
+### <a name="account-id-configuration"></a> Account ID configuration
 
 Many of the IBKR API endpoints require an account ID to be specified. 
 
@@ -26,7 +26,7 @@ Note:
 * All API methods that require the account ID to be specified provide an optional `account_id` parameter allowing you to override this class field on case-by-case basis.
 
 
-### URL configuration
+### <a name="url-configuration"></a> URL configuration
 
 The client classes require a URL to the Client Portal Gateway. There are two ways of specifying it:
 
@@ -64,8 +64,9 @@ base_route = '/v1/api/ws' # for IbkrWsClient
 
 Note:
 * The `host`, `port` and `base_route` parameters are ignored if the `url` parameter is provided.
+* If no parameters are provided, the default `host`, `port`, and `base_route` values will be used.
 
-### CAcert configuration
+### <a name="cacert-configuration"></a> CAcert configuration
 
 The Client Portal Gateway can be set up to use custom CAcerts. To communicate with it, the API client will need to use the same certificates.
 
