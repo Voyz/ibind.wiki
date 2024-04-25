@@ -44,17 +44,17 @@ In several cases, IbkrClient implements additional logic to allow more sophistic
 
 The advanced API methods are:
 
-* security_stocks_by_symbol (contract mixin)
-* get_conids (contract mixin)
+* [security_stocks_by_symbol](#security_stocks_by_symbol) (contract mixin)
+* [stock_conid_by_symbol](#stock_conid_by_symbol) (contract mixin)
 * marketdata_history_by_symbol (marketdata mixin)
 * marketdata_unsubscribe (marketdata mixin)
 * marketdata_history_by_symbols (marketdata mixin)
 * place_order (order mixin)
 * modify_order (order mixin)
 
-## security_stocks_by_symbol
+## <a name="security_stocks_by_symbol"></a> security_stocks_by_symbol
 
-IBKR provides access to multiple exchanges, markets and variations of the stock for most symbols. As a result, when searching for a stock by symbol using the `trsrv/stocks` endpoint, the API will frequently return more than one security. 
+IBKR provides access to multiple exchanges, markets and instruments for most symbols. As a result, when searching for a stock by symbol using the `trsrv/stocks` endpoint, the API will frequently return more than one security. 
 ```python
 
 {
@@ -107,7 +107,7 @@ class StockQuery():
     contract_conditions: Optional[dict] = field(default=None)
 ```
 
-When using the `StockQuery`, apart from specifying the `symbol` to search for, we can provide additional filters that will be used to narrow down our stock search query.
+When using the `StockQuery`, apart from specifying the `symbol` to search for, we can provide additional filters that will be used to narrow down our stock search query, eg.:
 
 ```python
 from ibind import IbkrClient, StockQuery
@@ -138,6 +138,38 @@ Note:
 * You can call this method with one or many arguments, eg. `security_stocks_by_symbol('AAPL')` or `security_stocks_by_symbol(['AAPL', 'GOOG'])`
 * You can mix `str` and `StockQuery` arguments, eg.: `security_stocks_by_symbol(['AAPL', StockQuery('GOOG')])`
 
+## <a name="stock_conid_by_symbol"></a> stock_conid_by_symbol
+
+Most of the IBKR endpoints require us to specify securities' numerical contract IDs (usually shortened to _conid_) rather than symbols.
+
+```python
+c.contract_information_by_conid('AAPL') # INVALID
+c.contract_information_by_conid(265598) # VALID
+```
+
+`stock_conid_by_symbol` method facilitates acquiring conids for stock symbols using the same filtering functionality as the [security_stocks_by_symbol](#security_stocks_by_symbol). 
+
+* Importantly, this method will raise a `RuntimeError` unless all of the filtered stocks return exactly one instrument and one contract. 
+* As a result, exactly one conid can be acquired for each symbol, prompting the users to tweak the `StockQuery` arguments until this is true. 
+* This ensures that there is no ambiguity when searching for conids.
+
+Note:
+* This one instrument and one contract limitation is not present in the `security_stocks_by_symbol` method.
+
+Eg.:
+```python
+from ibind import IbkrClient, StockQuery
+
+stock_queries = [
+    StockQuery('AAPL', contract_conditions={'exchange': 'MEXI'}),
+    'HUBS',
+    StockQuery('GOOG', name_match='ALPHABET INC - CDR')
+]
+conids = c.stock_conid_by_symbol(stock_queries, default_filtering=False).data
+print(conids)
+
+{'AAPL': 38708077, 'GOOG': 532638805, 'HUBS': 169544810}
+```
 
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
