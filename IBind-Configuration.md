@@ -103,7 +103,31 @@ A full and most up-to-date list of environment variables can be found in the [`v
 | `IBIND_WS_SUBSCRIPTION_TIMEOUT` | 2 | Timeout for WebSocket subscription verifications. |
 | `IBIND_WS_LOG_RAW_MESSAGES` | False | Whether raw WebSocket messages should be logged. |
 
-# <a name="environment-variables"></a> Environment variables
+# <a name="logging"></a> Logging
+
+IBind produces a number of logs using the Python standard [`logging`][python-logging] module.
+
+Off by default, this logging functionality needs to be activated by calling the `ibind_logs_initialize()` function.
+
+```python
+from ibind import IbkrClient, ibind_logs_initialize
+
+ibind_logs_initialize()
+```
+
+The `ibind_logs_initialise` function accepts the following parameters:
+
+* `log_to_console`- whether the logs should be output to the current console, `True` by default
+* `log_to_file`- whether the logs should be written to a daily log file, `True` by default.
+* `log_level` - what is the minimum log level of `ibind` logs, `INFO` by default.
+* `log_format` - what is the log format to be used, `'%(asctime)s|%(levelname)-.1s| %(message)s'` by default.
+
+Note:
+* All of these parameters are read from the environment variables by default.
+* Calling `ibind_logs_initialize` with `log_to_console=False` will disable only logs below `WARNING` level.
+* The daily file logs are saved in the directory specified by the `IBIND_LOGS_DIR` environment variable, the system temp directory by default.
+* To get more verbose logs, set either the `log_level` parameter or the `IBIND_LOG_LEVEL` environment variable to `'DEBUG'`
 
 
 [var.py]: https://github.com/Voyz/ibind/blob/master/ibind/var.py
+[python-logging]: https://docs.python.org/3/library/logging.html
