@@ -1,7 +1,8 @@
-IBind can be configured through two manners:
+There are three fundamental configurations of IBind:
 
 * [Constructor parameters](#constructor-parameters) for `IbkrClient` and `IbkrWsClient`
 * [Environment variables](#environment-variables)
+* [Logging](#logging)
 
 # <a name="constructor-parameters"></a> Constructor Parameters
 
@@ -81,3 +82,28 @@ Note:
 * You can set this value to `False` which will avoid using certificates and verified HTTPS.
 
 # <a name="environment-variables"></a> Environment variables
+
+A full and most up-to-date list of environment variables can be found in the [`var.py`][var.py] file.
+
+| Variable name | Default value | Description |
+| ---  | ----- | --- |
+| `LOG_TO_CONSOLE` | True | Whether logs should be streamed to the standard output. |
+| `LOG_LEVEL` | 'DEBUG' | The global log level for the StreamHandler. |
+| `LOG_FORMAT` | '%(asctime)s\|%(levelname)-.1s\| %(message)s' | Log format that is used by IBind |
+| `LOGS_DIR` | tempfile.gettempdir() | Directory of file logs produced. |
+| `LOG_TO_FILE` | True | Whether logs should be saved to a file. |
+| `IBIND_REST_URL` | None | IBKR Client Portal Gateway's URL for REST API. |
+| `IBIND_WS_URL` | None | IBKR Client Portal Gateway's URL for WebSocket API. |
+| `IBIND_ACCOUNT_ID` | None | IBKR account ID to use. |
+| `IBIND_CACERT` | False | Path to certificates used to communicate with IBKR Client Portal Gateway. |
+| `IBIND_WS_PING_INTERVAL` | 45 | Interval between WebSocket pings. |
+| `IBIND_WS_MAX_PING_INTERVAL` | 300 | Max accepted interval between WebSocket pings. |
+| `IBIND_WS_TIMEOUT` | 5 | Timeout for WebSocket state change verifications. |
+| `IBIND_WS_SUBSCRIPTION_RETRIES` | 5 | Number of attempts to create a WebSocket subscription. |
+| `IBIND_WS_SUBSCRIPTION_TIMEOUT` | 2 | Timeout for WebSocket subscription verifications. |
+| `IBIND_WS_LOG_RAW_MESSAGES` | False | Whether raw WebSocket messages should be logged. |
+
+# <a name="environment-variables"></a> Environment variables
+
+
+[var.py]: https://github.com/Voyz/ibind/blob/master/ibind/var.py
