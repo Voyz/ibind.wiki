@@ -27,7 +27,7 @@ Learn about [Installation][installation].
 
 
 [home]: https://github.com/Voyz/ibind/wiki
-[installation]: https://github.com/Voyz/ibeam/wiki/Installation
+[installation]: https://github.com/Voyz/ibeam/wiki/installation
 
 
 [ibkr-api]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/
