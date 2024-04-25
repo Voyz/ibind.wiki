@@ -5,15 +5,13 @@ IBind can be configured through two manners:
 
 # <a name="constructor-parameters"></a> Constructor Parameters
 
-## IbkrClient constructor parameters
+`IbkrClient` and `IbkrWsClient` have three common settings that can be configured through their constructor parameters:
 
-IbkrClient has three main areas that can be configured in through its constructor parameters:
-
-* account ID
+* Account ID
 * URL
 * CAcerts
 
-### IbkrClient Account ID
+### Account ID parameter
 
 Many of the IBKR API endpoints require an account ID to be specified. 
 
@@ -27,5 +25,44 @@ Note:
 * This value can be set as an environment variable `IBIND_ACCOUNT_ID`, which will be read automatically upon construction.
 * All API methods that require the account ID to be specified provide an optional `account_id` parameter allowing you to override this class field on case-by-case basis.
 
+
+### URL parameter
+
+IbkrClient needs to be provided with a URL to the Client Portal Gateway. There are two ways of specifying it:
+
+#### 1. Provide the full URL through the `url` parameter, eg.: 
+
+```python
+IbkrClient(url='https://mydomain:6060/v1/api/')
+IbkrWsClient(url='wss://mydomain:6060/v1/api/ws')
+```
+
+Note:
+* This value can be set as an environment variable `IBIND_REST_URL`, which will be read automatically upon construction.
+
+#### 2. Provide the `host`, `port` and/or `base_route` parameters. 
+
+These then get combined as follows: 
+
+* `https://{host}:{port}{base_route}` for `IbkrClient`
+* `wss://{host}:{port}{base_route}` for `IbkrWsClient`
+
+Eg.:
+
+```python
+IbkrClient(port=6060)
+```
+
+The default values are:
+
+```python
+host = 'localhost'
+port = '5000'
+base_route = '/v1/api/' # for IbkrClient
+base_route = '/v1/api/ws' # for IbkrWsClient
+```
+
+Note:
+* The `host`, `port` and `base_route` parameters are ignored if the `url` parameter is provided.
 
 # <a name="environment-variables"></a> Environment variables
