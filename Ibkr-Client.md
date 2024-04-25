@@ -29,6 +29,29 @@ Note:
 * IBKR endpoints are not documented in this documentation. Please refer to the official [IBKR REST API][ibkr-endpoints] reference for full documentation.
 * Endpoints' API implementation is categorised into Python class mixins. See [ibkr_client_mixins][ibkr-client-mixins] directory for implementation details.
 
+# Advanced API
+
+Majority of the IBKR endpoints' mapping is implemented by performing a simple REST request. For example:
+```python
+class SessionMixin():
+    def authentication_status(self: 'IbkrClient') -> Result:
+        return self.post('iserver/auth/status')
+
+    ...
+```
+
+In several cases, IbkrClient implements additional logic to allow more sophisticated interaction with the IBKR endpoints.
+
+The advanced API methods are:
+
+* security_stocks_by_symbol (contract mixin)
+* get_conids (contract mixin)
+* marketdata_history_by_symbol (marketdata mixin)
+* marketdata_unsubscribe (marketdata mixin)
+* marketdata_history_by_symbols (marketdata mixin)
+* place_order (order mixin)
+* modify_order (order mixin)
+
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
 [rest-client.py]: https://github.com/Voyz/ibind/blob/master/ibind/base/rest_client.py
