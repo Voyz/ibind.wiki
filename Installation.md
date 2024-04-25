@@ -30,4 +30,4 @@ Above code snippet expects the Gateway URL to be the default `https://localhost:
 
 [gateway]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#start-step-two-copyBtn
 [ibeam]: https://github.com/Voyz/ibeam
-[ibind-configuration]: https://github.com/Voyz/ibind/wiki/ibind-configuration
+[ibind-configuration]: https://github.com/Voyz/ibind/wiki/IBind-Configuration
