@@ -105,12 +105,12 @@ A full and most up-to-date list of environment variables can be found in the [`v
 
 # <a name="logging"></a> Logging
 
-IBind produces a number of logs using the Python standard [`logging`][python-logging] module.
+IBind produces a number of logs using the Python standard [logging module][python-logging].
 
 Off by default, this logging functionality needs to be activated by calling the `ibind_logs_initialize()` function.
 
 ```python
-from ibind import IbkrClient, ibind_logs_initialize
+from ibind import ibind_logs_initialize
 
 ibind_logs_initialize()
 ```
@@ -124,7 +124,6 @@ The `ibind_logs_initialise` function accepts the following parameters:
 
 Note:
 * All of these parameters are read from the environment variables by default.
-* Calling `ibind_logs_initialize` with `log_to_console=False` will disable only logs below `WARNING` level.
 * The daily file logs are saved in the directory specified by the `IBIND_LOGS_DIR` environment variable, the system temp directory by default.
 * To get more verbose logs, set either the `log_level` parameter or the `IBIND_LOG_LEVEL` environment variable to `'DEBUG'`
 
