@@ -46,11 +46,11 @@ The advanced API methods are:
 
 * [security_stocks_by_symbol](#security_stocks_by_symbol) (contract mixin)
 * [stock_conid_by_symbol](#stock_conid_by_symbol) (contract mixin)
-* marketdata_history_by_symbol (marketdata mixin)
-* marketdata_unsubscribe (marketdata mixin)
-* marketdata_history_by_symbols (marketdata mixin)
-* place_order (order mixin)
-* modify_order (order mixin)
+* [marketdata_history_by_symbol](#marketdata_history_by_symbol) (marketdata mixin)
+* [marketdata_unsubscribe](#marketdata_unsubscribe) (marketdata mixin)
+* [marketdata_history_by_symbols](#marketdata_history_by_symbols) (marketdata mixin)
+* [place_order](#place_order) (order mixin)
+* [modify_order](#modify_order) (order mixin)
 
 ## <a name="security_stocks_by_symbol"></a> security_stocks_by_symbol
 
@@ -137,6 +137,7 @@ Note:
 * You can call this method with `str` arguments instead of `StockQuery`. These will be interpreted as `StockQuery` arguments with no filtering.
 * You can call this method with one or many arguments, eg. `security_stocks_by_symbol('AAPL')` or `security_stocks_by_symbol(['AAPL', 'GOOG'])`
 * You can mix `str` and `StockQuery` arguments, eg.: `security_stocks_by_symbol(['AAPL', StockQuery('GOOG')])`
+* Same rules apply to all other methods using `StockQuery` parameters.
 
 ## <a name="stock_conid_by_symbol"></a> stock_conid_by_symbol
 
@@ -168,8 +169,78 @@ stock_queries = [
 conids = c.stock_conid_by_symbol(stock_queries, default_filtering=False).data
 print(conids)
 
+# outputs:
 {'AAPL': 38708077, 'GOOG': 532638805, 'HUBS': 169544810}
 ```
+
+## <a name="marketdata_history_by_symbol"></a> marketdata_history_by_symbol
+
+`marketdata_history_by_symbol` is a small wrapper around the simple `marketdata_history_by_conid` method. 
+
+It utilises the [`stock_conid_by_symbol`](#stock_conid_by_symbol) to query stock conids automatically before calling the `marketdata_history_by_conid`.
+
+## <a name="marketdata_unsubscribe"></a> marketdata_unsubscribe
+
+The `/iserver/marketdata/unsubscribe` endpoint allows for only one conid to be unsubscribed from at a time. 
+
+The `marketdata_unsubscribe` method alows to unsubscribe from multiple marketdata history conids at the same time.
+
+## <a name="marketdata_history_by_symbols"></a> marketdata_history_by_symbols
+
+`marketdata_history_by_symbols` is an extended version of the [marketdata_history_by_symbol](#marketdata_history_by_symbol) method. 
+
+For each `StockQuery` provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified.
+
+```python
+c.marketdata_history_by_symbols('AAPL', period='1min', bar='1min', outside_rth=True)
+
+# outputs:
+{
+    "AAPL": [
+        {
+            "open": 169.15,
+            "high": 169.15,
+            "low": 169.15,
+            "close": 169.15,
+            "volume": 0,
+            "date": datetime.datetime(2024, 4, 25, 19, 56),
+        },
+    ]
+}
+```
+
+```python
+c.marketdata_history_by_symbols(['AAPL', 'MSFT'], period='1min', bar='1min', outside_rth=True)
+
+# outputs:
+{
+    "AAPL": [
+        {
+            "open": 169.15,
+            "high": 169.15,
+            "low": 169.15,
+            "close": 169.15,
+            "volume": 0,
+            "date": datetime.datetime(2024, 4, 25, 19, 56),
+        },
+    ],
+    "MSFT": [
+        {
+            "open": 400.75,
+            "high": 400.75,
+            "low": 400.75,
+            "close": 400.75,
+            "volume": 0,
+            "date": datetime.datetime(2024, 4, 25, 19, 56),
+        },
+    ]
+}
+```
+
+Note that both of these requests took approximately the same amount of time to execute, due to parallel querying.
+
+## <a name="place_order"></a> place_order
+## <a name="modify_order"></a> modify_order
 
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
