@@ -11,7 +11,7 @@ IBind can be configured through two manners:
 * URL
 * CAcerts
 
-### Account ID parameter
+### Account ID configuration
 
 Many of the IBKR API endpoints require an account ID to be specified. 
 
@@ -26,9 +26,9 @@ Note:
 * All API methods that require the account ID to be specified provide an optional `account_id` parameter allowing you to override this class field on case-by-case basis.
 
 
-### URL parameter
+### URL configuration
 
-IbkrClient needs to be provided with a URL to the Client Portal Gateway. There are two ways of specifying it:
+The client classes require a URL to the Client Portal Gateway. There are two ways of specifying it:
 
 #### 1. Provide the full URL through the `url` parameter, eg.: 
 
@@ -64,5 +64,19 @@ base_route = '/v1/api/ws' # for IbkrWsClient
 
 Note:
 * The `host`, `port` and `base_route` parameters are ignored if the `url` parameter is provided.
+
+### CAcert configuration
+
+The Client Portal Gateway can be set up to use custom CAcerts. To communicate with it, the API client will need to use the same certificates.
+
+The `cacert` parameter allows you to specify a path to the `cacert.pem` certificate, eg.:
+
+```python
+IbkrClient(cacert='/some/path/to/my/cacert.pem')
+```
+
+Note:
+* This value can be set as an environment variable `IBIND_CACERT`, which will be read automatically upon construction.
+* You can set this value to `False` which will avoid using certificates and verified HTTPS.
 
 # <a name="environment-variables"></a> Environment variables
