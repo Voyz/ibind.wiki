@@ -47,14 +47,14 @@ The advanced API methods are:
 * [security_stocks_by_symbol](#security_stocks_by_symbol) (contract mixin)
 * [stock_conid_by_symbol](#stock_conid_by_symbol) (contract mixin)
 * [marketdata_history_by_symbol](#marketdata_history_by_symbol) (marketdata mixin)
-* [marketdata_unsubscribe](#marketdata_unsubscribe) (marketdata mixin)
 * [marketdata_history_by_symbols](#marketdata_history_by_symbols) (marketdata mixin)
+* [marketdata_unsubscribe](#marketdata_unsubscribe) (marketdata mixin)
 * [place_order](#place_order) (order mixin)
 * [modify_order](#modify_order) (order mixin)
 
 ## <a name="security_stocks_by_symbol"></a> security_stocks_by_symbol
 
-IBKR provides access to multiple exchanges, markets and instruments for most symbols. As a result, when searching for a stock by symbol using the `trsrv/stocks` endpoint, the API will frequently return more than one security. 
+IBKR provides access to multiple exchanges, markets and instruments for most symbols. As a result, when searching for a stock by symbol using the `trsrv/stocks` endpoint, the API will frequently return more than one contract. 
 ```python
 
 {
@@ -90,21 +90,10 @@ To facilitate specifying which security we want to operate on, the `security_sto
 ```python
 @dataclass
 class StockQuery():
-    """
-    A class to encapsulate query parameters for filtering stock data.
-
-    Attributes:
-        symbol (str): The stock symbol to query.
-        name_match (Optional[str], optional): A string pattern to match against stock names. Optional.
-        instrument_conditions (Optional[dict], optional): Key-value pairs representing conditions to apply to
-            stock instruments. Each condition is matched exactly against the instrument's attributes.
-        contract_conditions (Optional[dict], optional): Key-value pairs representing conditions to apply to
-            stock contracts. Each condition is matched exactly against the contract's attributes.
-    """
     symbol: str
-    name_match: Optional[str] = field(default=None)
-    instrument_conditions: Optional[dict] = field(default=None)
-    contract_conditions: Optional[dict] = field(default=None)
+    name_match: Optional[str] = field(default=None) # ie. filter for instrument name
+    instrument_conditions: Optional[dict] = field(default=None) # ie. filters for instrument fields
+    contract_conditions: Optional[dict] = field(default=None) # ie. filters for contract fields
 ```
 
 When using the `StockQuery`, apart from specifying the `symbol` to search for, we can provide additional filters that will be used to narrow down our stock search query, eg.:
@@ -148,7 +137,7 @@ c.contract_information_by_conid('AAPL') # INVALID
 c.contract_information_by_conid(265598) # VALID
 ```
 
-`stock_conid_by_symbol` method facilitates acquiring conids for stock symbols using the same filtering functionality as the [security_stocks_by_symbol](#security_stocks_by_symbol). 
+`stock_conid_by_symbol` method facilitates acquiring conids for stock symbols using the same filtering functionality as the [`security_stocks_by_symbol`](#security_stocks_by_symbol). 
 
 * Importantly, this method will raise a `RuntimeError` unless all of the filtered stocks return exactly one instrument and one contract. 
 * As a result, exactly one conid can be acquired for each symbol, prompting the users to tweak the `StockQuery` arguments until this is true. 
@@ -179,15 +168,9 @@ print(conids)
 
 It utilises the [`stock_conid_by_symbol`](#stock_conid_by_symbol) to query stock conids automatically before calling the `marketdata_history_by_conid`.
 
-## <a name="marketdata_unsubscribe"></a> marketdata_unsubscribe
-
-The `/iserver/marketdata/unsubscribe` endpoint allows for only one conid to be unsubscribed from at a time. 
-
-The `marketdata_unsubscribe` method alows to unsubscribe from multiple marketdata history conids at the same time.
-
 ## <a name="marketdata_history_by_symbols"></a> marketdata_history_by_symbols
 
-`marketdata_history_by_symbols` is an extended version of the [marketdata_history_by_symbol](#marketdata_history_by_symbol) method. 
+`marketdata_history_by_symbols` is an extended version of the [`marketdata_history_by_symbol`](#marketdata_history_by_symbol) method. 
 
 For each `StockQuery` provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified.
 
@@ -237,12 +220,75 @@ c.marketdata_history_by_symbols(['AAPL', 'MSFT'], period='1min', bar='1min', out
 }
 ```
 
-Note that both of these requests took approximately the same amount of time to execute, due to parallel querying.
+Both of these requests took approximately the same amount of time to execute, due to parallel execution.
+
+## <a name="marketdata_unsubscribe"></a> marketdata_unsubscribe
+
+The `/iserver/marketdata/unsubscribe` endpoint allows for only one conid to be unsubscribed from at a time. 
+
+`marketdata_unsubscribe` method utilises parallel execution to unsubscribe from multiple marketdata history conids at the same time.
+
 
 ## <a name="place_order"></a> place_order
+
+From [placing order docs][place-order-docs]:
+> In some cases the response to an order submission request might not deliver an acknowledgment. Instead, it might contain an "order reply message" - essentially a notice — which must be confirmed via a second request before our order ticket can go to work.
+
+When placing an order using `place_order` method, you are to provide a dictionary of question-answer pairs. The method will then perform a back-and-forth message exchange with IBKR servers to reply to the questions and complete the order submission process automatically.
+
+```python
+from ibind import IbkrClient, QuestionType
+
+answers = {
+    QuestionType.PRICE_PERCENTAGE_CONSTRAINT: True,
+    QuestionType.ORDER_VALUE_LIMIT: True,
+    "Unforeseen new question": True,
+}
+
+c = IbkrClient()
+c.place_order(..., answers, ...)
+```
+
+Observe that:
+* Questions-answer pairs are expected to be made of `QuestionType` enum and a boolean.
+* You can provide a `str` instead of `QuestionType` as key in order to answer questions that have not been previously observed.
+* You may chose to use `str` in every case, although `QuestionType` enum is preferred.
+
+If a question is found without an answer or the answer to the question is negative, an exception is raised.
+
+----
+
+Additionally, `make_order_request` utility function is provided to facilitate creating the `order_request` dictionary. It ensures all necessary fields are specified when placing an order using `place_order` method.
+
+```python
+import datetime
+from ibind import IbkrClient, make_order_request
+
+conid = '265598' # AAPL
+side = 'BUY'
+size = 1
+order_type = 'MARKET'
+price = 100
+order_tag = f'my_order-{datetime.datetime.now().strftime("%Y%m%d%H%M%S")}'
+
+order_request = make_order_request(
+    conid=conid,
+    side=side,
+    quantity=size,
+    order_type=order_type,
+    price=price,
+    acct_id=account_id,
+    coid=order_tag
+)
+
+c = IbkrClient()
+c.place_order(order_request, ...)
+```
+
 ## <a name="modify_order"></a> modify_order
 
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
 [rest-client.py]: https://github.com/Voyz/ibind/blob/master/ibind/base/rest_client.py
 [ibkr-client-mixins]: https://github.com/Voyz/ibind/tree/master/ibind/client/ibkr_client_mixins
+[place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
