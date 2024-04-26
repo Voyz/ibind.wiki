@@ -287,6 +287,8 @@ c.place_order(order_request, ...)
 
 ## <a name="modify_order"></a> modify_order
 
+`modify_order` method follows the same question-handling logic as [`place_order`](#place-order). 
+
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
 [rest-client.py]: https://github.com/Voyz/ibind/blob/master/ibind/base/rest_client.py
