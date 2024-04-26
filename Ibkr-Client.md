@@ -8,8 +8,8 @@ Basic usage of `IbkrClient`:
 ```python
 from ibind import IbkrClient
 
-c = IbkrClient()
-c.tickle()
+ibkr_client = IbkrClient()
+ibkr_client.tickle()
 ```
 
 The `IbkrClient` class is a concrete implementation of the abstract [`RestClient`][rest-client.py] class. 
@@ -102,9 +102,9 @@ When using the `StockQuery`, apart from specifying the `symbol` to search for, w
 ```python
 from ibind import IbkrClient, StockQuery
 
-c = IbkrClient()
+ibkr_client = IbkrClient()
 queries = [StockQuery('AAPL', contract_conditions={'exchange': 'MEXI'})]
-stocks = c.security_stocks_by_symbol(queries, default_filtering=False)
+stocks = ibkr_client.security_stocks_by_symbol(queries, default_filtering=False)
 ```
 
 This will call the `trsrv/stocks` endpoint and filter the result to contracts whose exchange is equal to `MEXI`:
@@ -134,8 +134,8 @@ Note:
 Most of the IBKR endpoints require us to specify securities' numerical contract IDs (usually shortened to _conid_) rather than symbols.
 
 ```python
-c.contract_information_by_conid('AAPL') # INVALID
-c.contract_information_by_conid(265598) # VALID
+ibkr_client.contract_information_by_conid('AAPL') # INVALID
+ibkr_client.contract_information_by_conid(265598) # VALID
 ```
 
 `stock_conid_by_symbol` method facilitates acquiring conids for stock symbols using the same filtering functionality as the [`security_stocks_by_symbol`](#security_stocks_by_symbol). 
@@ -156,7 +156,7 @@ stock_queries = [
     'HUBS',
     StockQuery('GOOG', name_match='ALPHABET INC - CDR')
 ]
-conids = c.stock_conid_by_symbol(stock_queries, default_filtering=False).data
+conids = ibkr_client.stock_conid_by_symbol(stock_queries, default_filtering=False).data
 print(conids)
 
 # outputs:
@@ -176,7 +176,7 @@ It utilises the [`stock_conid_by_symbol`](#stock_conid_by_symbol) to query stock
 For each `StockQuery` provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified.
 
 ```python
-c.marketdata_history_by_symbols('AAPL', period='1min', bar='1min', outside_rth=True)
+ibkr_client.marketdata_history_by_symbols('AAPL', period='1min', bar='1min', outside_rth=True)
 
 # outputs:
 {
@@ -194,7 +194,7 @@ c.marketdata_history_by_symbols('AAPL', period='1min', bar='1min', outside_rth=T
 ```
 
 ```python
-c.marketdata_history_by_symbols(['AAPL', 'MSFT'], period='1min', bar='1min', outside_rth=True)
+ibkr_client.marketdata_history_by_symbols(['AAPL', 'MSFT'], period='1min', bar='1min', outside_rth=True)
 
 # outputs:
 {
@@ -246,8 +246,8 @@ answers = {
     "Unforeseen new question": True,
 }
 
-c = IbkrClient()
-c.place_order(..., answers, ...)
+ibkr_client = IbkrClient()
+ibkr_client.place_order(..., answers, ...)
 ```
 
 Observe that:
@@ -282,8 +282,8 @@ order_request = make_order_request(
     coid=order_tag
 )
 
-c = IbkrClient()
-c.place_order(order_request, ...)
+ibkr_client = IbkrClient()
+ibkr_client.place_order(order_request, ...)
 ```
 
 ## <a name="modify_order"></a> modify_order
