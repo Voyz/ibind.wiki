@@ -104,16 +104,16 @@ This translates to:
 We subscribe to this channel using `IbkrWsClient` in the following fashion:
 
 ```python
-ws_client.subscribe(channel='or', data={'realtimeUpdatesOnly': True, 'days': 5}, needs_confirmation=False)
+ws_client.subscribe(channel='tr', data={'realtimeUpdatesOnly': True, 'days': 5}, needs_confirmation=False)
 ```
 
-----
+### Receiving Confirmation
 
-Note that the `subscribe` method accepts `needs_confirmation` parameter (`True` by default). It indicates whether the client should expect a confirmation from the API, which is used to aid the subscriptions' lifecycle management.
+The `subscribe` and `unsubscribe` methods accept `needs_confirmation` parameter (`True` by default). It indicates whether the client should expect a confirmation from the API, which is used to aid the subscriptions' lifecycle management.
 
 IBKR WebSocket API sends information back directly after subscribing - but only for some of its channels. Hence we can set `needs_confirmation=False` when subscribing to channels that don't send any confirmation.
 
-Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will expect that confirmation and attempt to re-subscribe if the confirmation is not received. Some channels in fact require two subscription requests to be sent before starting to send data, which is also facilitated by this confirmation and re-attempt functionality.
+Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will expect a confirmation and attempt to re-subscribe if it is not received. Some channels in fact require two subscription requests to be sent before starting to send data, which is also facilitated by this confirmation and re-attempt functionality.
 
 ## <a name="consuming-data"></a> Consuming Data
 
