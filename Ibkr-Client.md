@@ -51,6 +51,7 @@ The advanced API methods are:
 * [marketdata_unsubscribe](#marketdata_unsubscribe) (marketdata mixin)
 * [place_order](#place_order) (order mixin)
 * [modify_order](#modify_order) (order mixin)
+* [check_health](#check_health) (session mixin)
 
 ## <a name="security_stocks_by_symbol"></a> security_stocks_by_symbol
 
@@ -288,6 +289,17 @@ c.place_order(order_request, ...)
 ## <a name="modify_order"></a> modify_order
 
 `modify_order` method follows the same question-handling logic as [`place_order`](#place-order). 
+
+## <a name="check_health"></a> check_health
+
+`check_health` method is a wrapper around the `tickle` method, providing additional interpretation to its response. 
+
+The outcomes of `check_health` are:
+
+* `True` - all good. We can call the Gateway and verify that it has a non-competing, authenticated session.
+* `False` - something is wrong. We either cannot call the Gateway (in which case an additional log is produced) or the session is either competing, disconnected or unauthenticated.
+* `AttributeError` - `tickle` endpoint returned unexpected data.
+
 
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
