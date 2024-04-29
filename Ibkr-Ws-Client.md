@@ -1,6 +1,6 @@
 # IbkrWsClient
 
-The IbkrWsClientclass provides an interface to the [IBKR WebSocket API][ibkr-websocket].
+The IbkrWsClient class provides an interface to the [IBKR WebSocket API][ibkr-websocket].
 
 `IbkrWsClient` is a concrete implementation of the `WsClient` abstract base class, which is a collection of features that facilitate utilising a WebSocket API:
 
@@ -11,7 +11,7 @@ The IbkrWsClientclass provides an interface to the [IBKR WebSocket API][ibkr-web
 
 On top of these base functionalities, the `IbkrWsClient` implements message processing and connectivity handling specific to the [IBKR WebSocket API][ibkr-websocket].
 
-### Quickstart
+### Basic Example
 
 ```python
 from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
@@ -216,9 +216,6 @@ Note that by default the unsolicited messages are not redirected to `Queue` obje
 IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
 ```
 
-# Advanced WebSocket Functionalities
-## <a name="advanced-lifecycle-management"></a> Advanced Lifecycle Management
-## <a name="advanced-subscribing-and-unsubscribing"></a> Advanced Subscribing and Unsubscribing
 
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
