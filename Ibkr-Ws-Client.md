@@ -185,7 +185,36 @@ while True:
 
 ### IbkrWsKeys
 
-IBKR WebSocket channels can be split into two categories.
+IBKR WebSocket channel messages can be split into two categories.
+
+* Solicited - received after having explicitly subscribed to a channel.
+* Unsolicited - received without having requested any subscription.
+
+The `IbkrWsKeys` enum represents these types of messages as follows:
+
+Subscription-based:
+* `ACCOUNT_SUMMARY`
+* `ACCOUNT_LEDGER`
+* `MARKET_DATA`
+* `MARKET_HISTORY`
+* `PRICE_LADDER`
+* `ORDERS`
+* `PNL`
+* `TRADES`
+
+Unsolicited:
+* `ACCOUNT_UPDATES`
+* `AUTHENTICATION_STATUS`
+* `BULLETINS`
+* `ERROR`
+* `SYSTEM`
+* `NOTIFICATIONS`
+
+Note that by default the unsolicited messages are not redirected to `Queue` objects, but used internally by `IbkrWsClient` only. To access the unsolicited messages using the `QueueAccessor` interface, pass a list of `IbkrWsKey` as `unsolicited_channels_to_be_queued` argument when constructing the `IbkrWsClient`. Eg.:
+
+```python
+IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
+```
 
 # Advanced WebSocket Functionalities
 ## <a name="advanced-lifecycle-management"></a> Advanced Lifecycle Management
