@@ -20,8 +20,46 @@ Using the `IbkrWsClient` involves handling three areas:
 * [Subscribing and unsubscribing](#subscribing-and-unsubscribing). It is subscription-based, hence we need to specify which channels we want to subscribe to and remember to unsubscribe later.
 * [Consuming data](#consuming-data). It uses a queue system, hence we need to access these queues and consume their data.
 
+### Quickstart
+
+```python
+from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
+ibind_logs_initialize()
+
+# create the clients
+client = IbkrClient()
+ws_client = IbkrWsClient(ibkr_client=client)
+
+# start the IbkrWsClient's thread
+ws_client.start()
+
+# acquire a queue accessor
+qa = ws_client.new_queue_accessor(IbkrWsKey.ORDERS)
+
+# subscribe to a channel
+ws_client.subscribe(channel='or', data=None, needs_confirmation=False)
+
+# consume data
+while True:
+    try:
+        if qa.empty():
+            continue
+
+        print(qa.get())
+
+    except KeyboardInterrupt:
+        break
+
+# tidy up
+ws_client.unsubscribe(channel='or', data=None, needs_confirmation=False)
+
+# shut down the worker thread
+ws_client.shutdown()
+```
 
 ## <a name="managing-the-lifecycle"></a> Managing the Lifecycle
+
+WebSocket interface is implemented in an asynchronous manner. `IbkrWsClient` manages a lifecycle of a worker thread that handles the connectivity and message processing. We can control this lifecycle by starting and stopping the `IbkrWsClient`.
 
 We construct the `IbkrWsClient` as follows:
 
