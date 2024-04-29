@@ -12,18 +12,12 @@ The IbkrWsClientclass provides an interface to the [IBKR WebSocket API][ibkr-web
 
 On top of these base functionalities, the `IbkrWsClient` implements message processing and connectivity handling specific to the [IBKR WebSocket API][ibkr-websocket].
 
-# Using IbkrWsClient
-
-Using the `IbkrWsClient` involves handling three areas:
-
-* [Managing its lifecycle](#managing-the-lifecycle). It is asynchronous and it will run on a separate thread, hence we need to construct it, start it and then manage its lifecycle on the originating thread.
-* [Subscribing and unsubscribing](#subscribing-and-unsubscribing). It is subscription-based, hence we need to specify which channels we want to subscribe to and remember to unsubscribe later.
-* [Consuming data](#consuming-data). It uses a queue system, hence we need to access these queues and consume their data.
 
 ### Quickstart
 
 ```python
 from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
+
 ibind_logs_initialize()
 
 # create the clients
@@ -39,7 +33,7 @@ qa = ws_client.new_queue_accessor(IbkrWsKey.ORDERS)
 # subscribe to a channel
 ws_client.subscribe(channel='or', data=None, needs_confirmation=False)
 
-# consume data
+# consume the data
 while True:
     try:
         if qa.empty():
@@ -56,6 +50,14 @@ ws_client.unsubscribe(channel='or', data=None, needs_confirmation=False)
 # shut down the worker thread
 ws_client.shutdown()
 ```
+
+# Using IbkrWsClient
+
+Using the `IbkrWsClient` involves handling three areas:
+
+* [Managing its lifecycle](#managing-the-lifecycle). It is asynchronous and it will run on a separate thread, hence we need to construct it, start it and then manage its lifecycle on the originating thread.
+* [Subscribing and unsubscribing](#subscribing-and-unsubscribing). It is subscription-based, hence we need to specify which channels we want to subscribe to and remember to unsubscribe later.
+* [Consuming data](#consuming-data). It uses a queue system, hence we need to access these queues and consume their data.
 
 ## <a name="managing-the-lifecycle"></a> Managing the Lifecycle
 
@@ -98,16 +100,16 @@ False
 ```
 ## <a name="subscribing-and-unsubscribing"></a> Subscribing and Unsubscribing
 
-Interacting with the IBKR WebSocket channels involves sending an appropriate string payloads. These usually:
+If we check the [IBKR WebSocket documentation][ibkr-websocket], we learn that interacting with the IBKR WebSocket channels involves sending appropriate string payloads over the WebSocket API. These payloads usually:
 
 * Start with `s` for subscription and `u` for unsubscription, eg. `smd` and `umd`.
 * Have a two-letter channel identifier, eg. `md` for market data.
 * Have additional arguments defined after a `+` plus symbol, eg. `smd+conid+...`
 
-`IbkrWsClient` handles these three items distinctly when either subscribing or unsubscribing:
-* Adding the `s` and `u` prefix is handled automatically when either `subscribe` or `unsubscribe` methods are called.
-* The channel identifier - referred to as the `channel` - needs to be provided as the first argument.
-* Additional payload arguments - referred to as the `data` - can be passed as the second argument.
+`IbkrWsClient` handles these three points as follows when calling either `subscribe` or `unsubscribe`:
+* Adding the `s` and `u` prefix is handled automatically.
+* The channel identifier is passed as the required `channel` argument.
+* Additional payload arguments are passed as an optional `data` argument.
 
 ### Live Order Updates example
 For example, in order to subscribe to the [Live Order Updates][live-order-updates-api], the documentation indicates that we need to send the following message:
@@ -160,9 +162,7 @@ When valid WebSocket messages are received, the worker thread of `IbkrWsClient` 
 
 The queues in `IbkrWsClient` are identified using the `IbkrWsKey` enum. Each IBKR WebSocket channel has a corresponding `IbkrWsKey`. Therefore, requesting data for a particular channel involves identifying it by passing the appropriate `IbkrWsKey` when calling the `new_queue_accessor` method in order to acquire a new `QueueAccessor` object.
 
-`QueueAccessor` is a read-only wrapper around the `Queue` object, employed to ensure that the write access to queues is only given to the `IbkrWsClient`.
-
-`QueueAccessor` exposes two read functions from the `Queue` object:
+`QueueAccessor` is a read-only wrapper around the `Queue` object, employed to ensure that the write access to queues is only given to the `IbkrWsClient`. It exposes two read functions from the `Queue` object:
 
 * `get` - for accessing data. Note that unlike the `Queue.get`, this method is non-blocking by default, and returns a `None` instead of raising `Empty` exception if no items are available.
 * `empty` - for checking if queue has items available.
