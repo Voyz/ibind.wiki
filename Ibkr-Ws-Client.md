@@ -4,10 +4,11 @@ The IbkrWsClientclass provides an interface to the [IBKR WebSocket API][ibkr-web
 
 `IbkrWsClient` is a concrete implementation of the `WsClient` abstract base class, which is a collection of functionalities that facilitate connecting to a WebSocket API:
 
+* Asynchronicity - communication with the WebSocket API is automatiically handled on a separate thread in a non-blocking fashion.
 * Threading - managing the lifecycle of the WebSocket processing thread.
-* Connection - taking care of establishing and re-establishing the WebSocket connection
-* Subscriptions - managing WebSocket channel subscriptions and distributing messages accordingly
-* Queues - providing an asynchronous interface to consume the data received
+* Connection - taking care of establishing and re-establishing the WebSocket connection.
+* Subscriptions - managing WebSocket channel subscriptions and distributing messages accordingly.
+* Queues - providing an asynchronous interface to consume the data received.
 
 On top of these base functionalities, the `IbkrWsClient` implements message processing and connectivity handling specific to the [IBKR WebSocket API][ibkr-websocket].
 
@@ -117,6 +118,35 @@ Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will exp
 
 ## <a name="consuming-data"></a> Consuming Data
 
+When valid WebSocket messages are received, the worker thread of `IbkrWsClient` processes these and stores them in appropriate [FIFO `Queue`][queue] objects.
+
+The queues in `IbkrWsClient` are identified using the `IbkrWsKey` enum. Each IBKR WebSocket channel has a corresponding `IbkrWsKey`. Therefore, requesting data for a particular channel involves identifying it by passing the appropriate `IbkrWsKey` when calling the `new_queue_accessor` method in order to acquire a new `QueueAccessor` object.
+
+`QueueAccessor` is a read-only wrapper around the `Queue` object, employed to ensure that the write access to queues is only given to the `IbkrWsClient`.
+
+`QueueAccessor` exposes two read functions from the `Queue` object:
+
+* `get` - for accessing data. Note that unlike the `Queue.get`, this method is non-blocking by default, and returns a `None` instead of raising `Empty` exception if no items are available.
+* `empty` - for checking if queue has items available.
+
+To summarise, consuming data involves:
+
+* Identifying the channel using the `IbkrWsKey`.
+* Acquiring a new `QueueAccessor` by passing the appropriate `IbkrWsKey` to the `new_queue_accessor` method.
+* Using `QueueAccessor.get` method to receive items from the queue.
+
+```python
+# acquire a new QueueAccessor
+qa = ws_client.new_queue_accessor(IbkrWsKey.MARKET_DATA)
+
+while True:
+    # get data from the queue
+    item = qa.get()
+
+    # process data
+    print(item)
+```
+
 # Advanced WebSocket Functionalities
 ## <a name="advanced-lifecycle-management"></a> Advanced Lifecycle Management
 ## <a name="advanced-subscribing-and-unsubscribing"></a> Advanced Subscribing and Unsubscribing
@@ -124,3 +154,4 @@ Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will exp
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
 [trades-data-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-trades-sub
+[queue]: https://docs.python.org/3/library/queue.html#queue.Queue
