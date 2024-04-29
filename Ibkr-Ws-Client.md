@@ -2,16 +2,14 @@
 
 The IbkrWsClientclass provides an interface to the [IBKR WebSocket API][ibkr-websocket].
 
-`IbkrWsClient` is a concrete implementation of the `WsClient` abstract base class, which is a collection of functionalities that facilitate connecting to a WebSocket API:
+`IbkrWsClient` is a concrete implementation of the `WsClient` abstract base class, which is a collection of features that facilitate utilising a WebSocket API:
 
-* Asynchronicity - communication with the WebSocket API is automatiically handled on a separate thread in a non-blocking fashion.
-* Threading - managing the lifecycle of the WebSocket processing thread.
+* Asynchronicity - handling the communication with the WebSocket API on a separate worker thread.
 * Connection - taking care of establishing and re-establishing the WebSocket connection.
 * Subscriptions - managing WebSocket channel subscriptions and distributing messages accordingly.
 * Queues - providing an asynchronous interface to consume the data received.
 
 On top of these base functionalities, the `IbkrWsClient` implements message processing and connectivity handling specific to the [IBKR WebSocket API][ibkr-websocket].
-
 
 ### Quickstart
 
