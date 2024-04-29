@@ -183,6 +183,10 @@ while True:
     print(item)
 ```
 
+### IbkrWsKeys
+
+IBKR WebSocket channels can be split into two categories.
+
 # Advanced WebSocket Functionalities
 ## <a name="advanced-lifecycle-management"></a> Advanced Lifecycle Management
 ## <a name="advanced-subscribing-and-unsubscribing"></a> Advanced Subscribing and Unsubscribing
