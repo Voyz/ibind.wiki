@@ -29,6 +29,23 @@ Note:
 * IBKR endpoints are not documented in this documentation. Please refer to the official [IBKR REST API][ibkr-endpoints] reference for full documentation.
 * Endpoints' API implementation is categorised into Python class mixins. See [ibkr_client_mixins][ibkr-client-mixins] directory for implementation details.
 
+# REST Results
+
+Almost all methods in the `IbkrClient` return an instance of `Result` object. It is a [dataclass][dataclass] containing two fields:
+
+* `data` - the data returned from the operation
+* `request` - details of the request that resulted in this data, usually containing the URL and arguments used in the REST request to IBKR
+
+This interface gives you additional information as to how `IbkrClient` communicated with the IBKR API. The `request` field facilitates debugging and ensuring the client library operates according to our expectations.
+
+What this implies, is that to access the returned data of the REST API calls, you need to use the `.data` accessor:
+
+```python
+authentication_data = IbkrClient.authentication_status().data
+```
+
+There are very few methods that do not return `Result`. In all such cases it is explicitly stated in the documentation.
+
 # Advanced API
 
 Majority of the IBKR endpoints' mapping is implemented by performing a simple REST request. For example:
@@ -173,7 +190,7 @@ It utilises the [`stock_conid_by_symbol`](#stock_conid_by_symbol) to query stock
 
 `marketdata_history_by_symbols` is an extended version of the [`marketdata_history_by_symbol`](#marketdata_history_by_symbol) method. 
 
-For each `StockQuery` provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified.
+For each `StockQuery` provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified. Due to this grouping and post-processing, this method returns data directly without the `Result` dataclass.
 
 ```python
 ibkr_client.marketdata_history_by_symbols('AAPL', period='1min', bar='1min', outside_rth=True)
@@ -306,3 +323,4 @@ The outcomes of `check_health` are:
 [rest-client.py]: https://github.com/Voyz/ibind/blob/master/ibind/base/rest_client.py
 [ibkr-client-mixins]: https://github.com/Voyz/ibind/tree/master/ibind/client/ibkr_client_mixins
 [place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
+[dataclass]: https://docs.python.org/3/library/dataclasses.html
