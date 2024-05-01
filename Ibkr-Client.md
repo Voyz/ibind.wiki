@@ -240,6 +240,8 @@ ibkr_client.marketdata_history_by_symbols(['AAPL', 'MSFT'], period='1min', bar='
 
 Both of these requests took approximately the same amount of time to execute, due to parallel execution.
 
+This method imposes a limit of 5 parallel requests per second due to IBKR rate limiting.
+
 ## <a name="marketdata_unsubscribe"></a> marketdata_unsubscribe
 
 The `/iserver/marketdata/unsubscribe` endpoint allows for only one conid to be unsubscribed from at a time. 
