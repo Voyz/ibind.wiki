@@ -216,6 +216,17 @@ Note that by default the unsolicited messages are not redirected to `Queue` obje
 IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
 ```
 
+# Health Monitoring
+
+`IbkrWsClient` automatically performs two type of health checks:
+* pinging the WebSocket API on an interval
+* observing the heartbeat data which is automatically sent by the API
+
+If it detects unusual behaviour in either of these two metrics, it will automatically attempt to close and re-establish a connection to the API.
+
+You can modify the following parameters to adjust this behaviour:
+* `ping_interval` - how often to ping the WebSocket API, in seconds.
+* `max_ping_interval` - how many seconds to wait for the ping response and between heartbeats. If pings or heartbeats happen less frequently than this value, the connection is marked as unhealthy and will be re-established.
 
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
