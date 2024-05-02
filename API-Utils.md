@@ -25,7 +25,7 @@ Attributes:
 
 <a id="client.ibkr_utils.make_order_request"></a>
 
-### make\_order\_request
+## make\_order\_request
 
 ```python
 def make_order_request(conid: str,
@@ -90,7 +90,7 @@ Arguments:
 
 <a id="support.logs.ibind_logs_initialize"></a>
 
-### ibind\_logs\_initialize
+## ibind\_logs\_initialize
 
 ```python
 def ibind_logs_initialize(log_to_console: bool = var.LOG_TO_CONSOLE,
@@ -110,7 +110,7 @@ Arguments:
 
 <a id="support.py_utils.execute_in_parallel"></a>
 
-### execute\_in\_parallel
+## execute\_in\_parallel
 
 ```python
 def execute_in_parallel(func: callable,
