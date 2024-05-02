@@ -319,6 +319,11 @@ The outcomes of `check_health` are:
 * `False` - something is wrong. We either cannot call the Gateway (in which case an additional log is produced) or the session is either competing, disconnected or unauthenticated.
 * `AttributeError` - `tickle` endpoint returned unexpected data.
 
+----
+#### Next
+
+Learn about the [IbkrWsClient][ibkr-ws-client-docs].
+
 
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
@@ -326,3 +331,4 @@ The outcomes of `check_health` are:
 [ibkr-client-mixins]: https://github.com/Voyz/ibind/tree/master/ibind/client/ibkr_client_mixins
 [place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
 [dataclass]: https://docs.python.org/3/library/dataclasses.html
+[ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
