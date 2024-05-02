@@ -1,7 +1,3 @@
-<a id="client.ibkr_client_mixins.accounts_mixin"></a>
-
-# Module accounts\_mixin
-
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin"></a>
 
 ## AccountsMixin
@@ -99,10 +95,6 @@ def receive_brokerage_accounts() -> Result
 ```
 
 Returns a list of accounts the user has trading access to, their respective aliases, and the currently selected account. Note this endpoint must be called before modifying an order or querying open orders.
-
-<a id="client.ibkr_client_mixins.contract_mixin"></a>
-
-# Module contract\_mixin
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin"></a>
 
@@ -431,10 +423,6 @@ Returns the trading schedule up to a month for the requested contract.
 - `exchange` _str, optional_ - Specify the primary exchange of your contract.
 - `exchange_filter` _str, optional_ - Specify all exchanges you want to retrieve data from.
 
-<a id="client.ibkr_client_mixins.marketdata_mixin"></a>
-
-# Module marketdata\_mixin
-
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin"></a>
 
 ## MarketdataMixin
@@ -595,10 +583,6 @@ def marketdata_unsubscribe_all() -> Result
 ```
 
 Cancel all market data request(s). To cancel market data for a specific conid, see /iserver/marketdata/{conid}/unsubscribe.
-
-<a id="client.ibkr_client_mixins.order_mixin"></a>
-
-# Module order\_mixin
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin"></a>
 
@@ -811,10 +795,6 @@ def reset_suppressed_messages() -> Result
 ```
 
 Resets all messages disabled by the Suppress Messages endpoint.
-
-<a id="client.ibkr_client_mixins.portfolio_mixin"></a>
-
-# Module portfolio\_mixin
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin"></a>
 
@@ -1029,10 +1009,6 @@ Transaction history for a given number of conids and accounts. Types of transact
 - `currency` _str_ - Define the currency to display price amounts with. Defaults to USD.
 - `days` _str, optional_ - Specify the number of days to receive transaction data for. Defaults to 90 days of transaction history if unspecified.
 
-<a id="client.ibkr_client_mixins.scanner_mixin"></a>
-
-# Module scanner\_mixin
-
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin"></a>
 
 ## ScannerMixin
@@ -1108,10 +1084,6 @@ Can return a maximum of 250 contracts.
 - `secType` _str_ - Specify the type of security type for the request. Found under the “location_tree” value of the /hmds/scanner/params request.
 - `filters` _List[Dict[str, str]]_ - Array of objects containing all filters upon the scanner request. While “filters” must be specified in the body, no content in the array needs to be passed.
 - `maxItems` _int, optional_ - Specify how many items should be returned. Default and maximum set to 250.
-
-<a id="client.ibkr_client_mixins.session_mixin"></a>
-
-# Module session\_mixin
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin"></a>
 
@@ -1209,10 +1181,6 @@ It also checks for any competing connections and the connection status.
 **Raises**:
 
 - `AttributeError` - If the Gateway health check request returns invalid data.
-
-<a id="client.ibkr_client_mixins.watchlist_mixin"></a>
-
-# Module watchlist\_mixin
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin"></a>
 
