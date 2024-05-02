@@ -127,6 +127,11 @@ Note:
 * The daily file logs are saved in the directory specified by the `IBIND_LOGS_DIR` environment variable, the system temp directory by default.
 * To get more verbose logs, set either the `log_level` parameter or the `IBIND_LOG_LEVEL` environment variable to `'DEBUG'`
 
+----
+#### Next
 
+Learn about the [IbkrClient][ibkr-client-docs].
+
+[ibkr-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Client
 [var.py]: https://github.com/Voyz/ibind/blob/master/ibind/var.py
 [python-logging]: https://docs.python.org/3/library/logging.html
