@@ -14,6 +14,8 @@ It shares some basic configuration with the `IbkrClient`. See [IBind Configurati
 
 On top of these base functionalities, the `IbkrWsClient` implements message processing and connectivity handling specific to the [IBKR WebSocket API][ibkr-websocket].
 
+See [API Reference - IbkrWsClient][api-ibkr-ws-client] for more.
+
 ### Basic Example
 
 See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various types of the WebSocket setup.
@@ -244,6 +246,7 @@ Learn about the [Advanced WebSocket][advanced-websocket].
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
 [trades-data-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-trades-sub
 [queue]: https://docs.python.org/3/library/queue.html#queue.Queue
+[api-ibkr-ws-client]: https://github.com/Voyz/ibind/wiki/API-Reference-%E2%80%90-IbkrWsClient
 
 [ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
 [ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
