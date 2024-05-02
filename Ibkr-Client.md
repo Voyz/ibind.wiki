@@ -18,6 +18,7 @@ The `IbkrClient` class is a concrete implementation of the abstract [`RestClient
 
 The `RestClient` provides a boilerplate support for common REST methods: `GET`, `POST` and `DELETE`, and handles the request/response processing of all API methods declared in the `IbkrClient`.
 
+See [API Reference - IbkrClient][api-ibkr-client] for more.
 
 # Mapped endpoints
 
@@ -29,7 +30,7 @@ Almost all endpoints defined in the [IBKR REST API][ibkr-endpoints] are mapped t
 
 Note:
 * IBKR endpoints are not documented in this documentation. Please refer to the official [IBKR REST API][ibkr-endpoints] reference for full documentation.
-* Endpoints' API implementation is categorised into Python class mixins. See [ibkr_client_mixins][ibkr-client-mixins] directory for implementation details.
+* Endpoints' API implementation is categorised into Python class mixins. See [API Reference - IbkrClient][api-ibkr-client] for full list of mixins and their methods.
 
 # REST Results
 
@@ -342,12 +343,10 @@ Learn about the [IbkrWsClient][ibkr-ws-client-docs].
 [place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
 [dataclass]: https://docs.python.org/3/library/dataclasses.html
 [ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
+[api-ibkr-client]: https://github.com/Voyz/ibind/wiki/API-Reference-%E2%80%90-IbkrClient
 
 [rest_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/rest_01_basic.py
 [rest_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/rest_02_intermediate.py
 [rest_03_stock_querying]: https://github.com/Voyz/ibind/blob/master/examples/rest_03_stock_querying.py
 [rest_04_place_order]: https://github.com/Voyz/ibind/blob/master/examples/rest_04_place_order.py
 [rest_05_marketdata_history]: https://github.com/Voyz/ibind/blob/master/examples/rest_05_marketdata_history.py
-[ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
-[ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
-[ws_03_market_history]: https://github.com/Voyz/ibind/blob/master/examples/ws_03_market_history.py
