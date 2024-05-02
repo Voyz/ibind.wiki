@@ -1,16 +1,16 @@
 [Home][home]
 
-Setup
+**Setup**
   * [Installation][installation]
   * [Basic Concepts][basic-concepts]
 
-Usage
+**Usage**
   * [IBind Configuration][ibind-configuration]
   * [IbkrClient][ibkr-client]
   * [IbkrWsClient][ibkr-ws-client]
   * [Advanced WebSocket][advanced-websocket]
 
-API Reference
+**API Reference**
   * [API Reference - IbkrClient][api-ibkr-client] 
   * [API Reference - IbkrWsClient][api-ibkr-ws-client] 
   * [API Reference - Utils][api-utils] 
