@@ -228,6 +228,12 @@ You can modify the following parameters to adjust this behaviour:
 * `ping_interval` - how often to ping the WebSocket API, in seconds.
 * `max_ping_interval` - how many seconds to wait for the ping response and between heartbeats. If pings or heartbeats happen less frequently than this value, the connection is marked as unhealthy and will be re-established.
 
+----
+#### Next
+
+Learn about the [Advanced WebSocket][advanced-websocket].
+
+[advanced-websocket]: https://github.com/Voyz/ibind/wiki/Advanced-WebSocket
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
 [trades-data-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-trades-sub
