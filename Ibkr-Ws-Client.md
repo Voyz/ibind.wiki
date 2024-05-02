@@ -13,7 +13,7 @@ On top of these base functionalities, the `IbkrWsClient` implements message proc
 
 ### Basic Example
 
-See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various usages of the WebSocket setup.
+See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various types of the WebSocket setup.
 
 ```python
 from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
