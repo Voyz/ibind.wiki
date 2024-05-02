@@ -1,85 +1,85 @@
 # Table of Contents
 
-* [Result](#base.rest_client.Result)
-  * [copy](#base.rest_client.Result.copy)
-* [IbkrClient](#client.ibkr_client.IbkrClient)
-  * [\_\_init\_\_](#client.ibkr_client.IbkrClient.__init__)
-* [AccountsMixin](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin)
-  * [account\_profit\_and\_loss](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.account_profit_and_loss)
-  * [search\_dynamic\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.search_dynamic_account)
-  * [set\_dynamic\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.set_dynamic_account)
-  * [signatures\_and\_owners](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.signatures_and_owners)
-  * [switch\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.switch_account)
-  * [receive\_brokerage\_accounts](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.receive_brokerage_accounts)
-* [ContractMixin](#client.ibkr_client_mixins.contract_mixin.ContractMixin)
-  * [security\_definition\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_definition_by_conid)
-  * [all\_conids\_by\_exchange](#client.ibkr_client_mixins.contract_mixin.ContractMixin.all_conids_by_exchange)
-  * [contract\_information\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.contract_information_by_conid)
-  * [currency\_pairs](#client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_pairs)
-  * [currency\_exchange\_rate](#client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_exchange_rate)
-  * [info\_and\_rules\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.info_and_rules_by_conid)
-  * [algo\_params\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.algo_params_by_conid)
-  * [search\_bond\_filter\_information](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_bond_filter_information)
-  * [search\_contract\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_by_symbol)
-  * [search\_contract\_rules](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_rules)
-  * [search\_secdef\_info\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_secdef_info_by_conid)
-  * [search\_strikes\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_strikes_by_conid)
-  * [security\_future\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_future_by_symbol)
-  * [security\_stocks\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_stocks_by_symbol)
-  * [stock\_conid\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.stock_conid_by_symbol)
-  * [trading\_schedule\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.trading_schedule_by_symbol)
-* [MarketdataMixin](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin)
-  * [live\_marketdata\_snapshot](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.live_marketdata_snapshot)
-  * [regulatory\_snapshot](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.regulatory_snapshot)
-  * [marketdata\_history\_by\_conid](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_conid)
-  * [historical\_marketdata\_beta](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.historical_marketdata_beta)
-  * [marketdata\_history\_by\_symbols](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbols)
-  * [marketdata\_unsubscribe](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe)
-  * [marketdata\_unsubscribe\_all](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe_all)
-* [OrderMixin](#client.ibkr_client_mixins.order_mixin.OrderMixin)
-  * [live\_orders](#client.ibkr_client_mixins.order_mixin.OrderMixin.live_orders)
-  * [order\_status](#client.ibkr_client_mixins.order_mixin.OrderMixin.order_status)
-  * [trades](#client.ibkr_client_mixins.order_mixin.OrderMixin.trades)
-  * [place\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.place_order)
-  * [reply](#client.ibkr_client_mixins.order_mixin.OrderMixin.reply)
-  * [whatif\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.whatif_order)
-  * [cancel\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.cancel_order)
-  * [modify\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.modify_order)
-  * [suppress\_messages](#client.ibkr_client_mixins.order_mixin.OrderMixin.suppress_messages)
-  * [reset\_suppressed\_messages](#client.ibkr_client_mixins.order_mixin.OrderMixin.reset_suppressed_messages)
-* [PortfolioMixin](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin)
-  * [portfolio\_accounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_accounts)
-  * [portfolio\_subaccounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_subaccounts)
-  * [large\_portfolio\_subaccounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.large_portfolio_subaccounts)
-  * [portfolio\_account\_information](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_information)
-  * [portfolio\_account\_allocation](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocation)
-  * [portfolio\_account\_allocations](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocations)
-  * [positions](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions)
-  * [positions\_by\_conid](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions_by_conid)
-  * [invalidate\_backend\_portfolio\_cache](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.invalidate_backend_portfolio_cache)
-  * [portfolio\_summary](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_summary)
-  * [get\_ledger](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.get_ledger)
-  * [position\_and\_contract\_info](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.position_and_contract_info)
-  * [account\_performance](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.account_performance)
-  * [transaction\_history](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.transaction_history)
-* [ScannerMixin](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin)
-  * [scanner\_parameters](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.scanner_parameters)
-  * [market\_scanner](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.market_scanner)
-  * [hmds\_scanner\_parameters](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_scanner_parameters)
-  * [hmds\_market\_scanner](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_market_scanner)
-* [SessionMixin](#client.ibkr_client_mixins.session_mixin.SessionMixin)
-  * [authentication\_status](#client.ibkr_client_mixins.session_mixin.SessionMixin.authentication_status)
-  * [initialize\_brokerage\_session](#client.ibkr_client_mixins.session_mixin.SessionMixin.initialize_brokerage_session)
-  * [logout](#client.ibkr_client_mixins.session_mixin.SessionMixin.logout)
-  * [tickle](#client.ibkr_client_mixins.session_mixin.SessionMixin.tickle)
-  * [reauthenticate](#client.ibkr_client_mixins.session_mixin.SessionMixin.reauthenticate)
-  * [validate](#client.ibkr_client_mixins.session_mixin.SessionMixin.validate)
-  * [check\_health](#client.ibkr_client_mixins.session_mixin.SessionMixin.check_health)
-* [WatchlistMixin](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin)
-  * [create\_watchlist](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.create_watchlist)
-  * [get\_all\_watchlists](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_all_watchlists)
-  * [get\_watchlist\_information](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_watchlist_information)
-  * [delete\_watchlist](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.delete_watchlist)
+  * [Result](#base.rest_client.Result)
+  * [IbkrClient](#client.ibkr_client.IbkrClient)
+    * [\_\_init\_\_](#client.ibkr_client.IbkrClient.__init__)
+  * [AccountsMixin](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin)
+    * [account\_profit\_and\_loss](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.account_profit_and_loss)
+    * [search\_dynamic\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.search_dynamic_account)
+    * [set\_dynamic\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.set_dynamic_account)
+    * [signatures\_and\_owners](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.signatures_and_owners)
+    * [switch\_account](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.switch_account)
+    * [receive\_brokerage\_accounts](#client.ibkr_client_mixins.accounts_mixin.AccountsMixin.receive_brokerage_accounts)
+  * [ContractMixin](#client.ibkr_client_mixins.contract_mixin.ContractMixin)
+    * [security\_definition\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_definition_by_conid)
+    * [all\_conids\_by\_exchange](#client.ibkr_client_mixins.contract_mixin.ContractMixin.all_conids_by_exchange)
+    * [contract\_information\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.contract_information_by_conid)
+    * [currency\_pairs](#client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_pairs)
+    * [currency\_exchange\_rate](#client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_exchange_rate)
+    * [info\_and\_rules\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.info_and_rules_by_conid)
+    * [algo\_params\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.algo_params_by_conid)
+    * [search\_bond\_filter\_information](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_bond_filter_information)
+    * [search\_contract\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_by_symbol)
+    * [search\_contract\_rules](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_rules)
+    * [search\_secdef\_info\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_secdef_info_by_conid)
+    * [search\_strikes\_by\_conid](#client.ibkr_client_mixins.contract_mixin.ContractMixin.search_strikes_by_conid)
+    * [security\_future\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_future_by_symbol)
+    * [security\_stocks\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.security_stocks_by_symbol)
+    * [stock\_conid\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.stock_conid_by_symbol)
+    * [trading\_schedule\_by\_symbol](#client.ibkr_client_mixins.contract_mixin.ContractMixin.trading_schedule_by_symbol)
+  * [MarketdataMixin](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin)
+    * [live\_marketdata\_snapshot](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.live_marketdata_snapshot)
+    * [regulatory\_snapshot](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.regulatory_snapshot)
+    * [marketdata\_history\_by\_conid](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_conid)
+    * [historical\_marketdata\_beta](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.historical_marketdata_beta)
+    * [marketdata\_history\_by\_symbol](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbol)
+    * [marketdata\_history\_by\_symbols](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbols)
+    * [marketdata\_unsubscribe](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe)
+    * [marketdata\_unsubscribe\_all](#client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe_all)
+  * [OrderMixin](#client.ibkr_client_mixins.order_mixin.OrderMixin)
+    * [live\_orders](#client.ibkr_client_mixins.order_mixin.OrderMixin.live_orders)
+    * [order\_status](#client.ibkr_client_mixins.order_mixin.OrderMixin.order_status)
+    * [trades](#client.ibkr_client_mixins.order_mixin.OrderMixin.trades)
+    * [place\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.place_order)
+    * [reply](#client.ibkr_client_mixins.order_mixin.OrderMixin.reply)
+    * [whatif\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.whatif_order)
+    * [cancel\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.cancel_order)
+    * [modify\_order](#client.ibkr_client_mixins.order_mixin.OrderMixin.modify_order)
+    * [suppress\_messages](#client.ibkr_client_mixins.order_mixin.OrderMixin.suppress_messages)
+    * [reset\_suppressed\_messages](#client.ibkr_client_mixins.order_mixin.OrderMixin.reset_suppressed_messages)
+  * [PortfolioMixin](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin)
+    * [portfolio\_accounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_accounts)
+    * [portfolio\_subaccounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_subaccounts)
+    * [large\_portfolio\_subaccounts](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.large_portfolio_subaccounts)
+    * [portfolio\_account\_information](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_information)
+    * [portfolio\_account\_allocation](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocation)
+    * [portfolio\_account\_allocations](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocations)
+    * [positions](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions)
+    * [positions\_by\_conid](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions_by_conid)
+    * [invalidate\_backend\_portfolio\_cache](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.invalidate_backend_portfolio_cache)
+    * [portfolio\_summary](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_summary)
+    * [get\_ledger](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.get_ledger)
+    * [position\_and\_contract\_info](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.position_and_contract_info)
+    * [account\_performance](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.account_performance)
+    * [transaction\_history](#client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.transaction_history)
+  * [ScannerMixin](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin)
+    * [scanner\_parameters](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.scanner_parameters)
+    * [market\_scanner](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.market_scanner)
+    * [hmds\_scanner\_parameters](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_scanner_parameters)
+    * [hmds\_market\_scanner](#client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_market_scanner)
+  * [SessionMixin](#client.ibkr_client_mixins.session_mixin.SessionMixin)
+    * [authentication\_status](#client.ibkr_client_mixins.session_mixin.SessionMixin.authentication_status)
+    * [initialize\_brokerage\_session](#client.ibkr_client_mixins.session_mixin.SessionMixin.initialize_brokerage_session)
+    * [logout](#client.ibkr_client_mixins.session_mixin.SessionMixin.logout)
+    * [tickle](#client.ibkr_client_mixins.session_mixin.SessionMixin.tickle)
+    * [reauthenticate](#client.ibkr_client_mixins.session_mixin.SessionMixin.reauthenticate)
+    * [validate](#client.ibkr_client_mixins.session_mixin.SessionMixin.validate)
+    * [check\_health](#client.ibkr_client_mixins.session_mixin.SessionMixin.check_health)
+  * [WatchlistMixin](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin)
+    * [create\_watchlist](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.create_watchlist)
+    * [get\_all\_watchlists](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_all_watchlists)
+    * [get\_watchlist\_information](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_watchlist_information)
+    * [delete\_watchlist](#client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.delete_watchlist)
 
 <a id="base.rest_client.Result"></a>
 
@@ -94,29 +94,6 @@ Attributes:
 
 - `data` _Optional[Union[list, dict]]_ - The data returned from the operation. Can be either a list or a dictionary.
 - `request` _Optional[dict]_ - Details of the request that resulted in this data.
-
-<a id="base.rest_client.Result.copy"></a>
-
-### copy
-
-```python
-def copy(data: Optional[Union[list, dict]] = UNDEFINED,
-         request: Optional[dict] = UNDEFINED) -> 'Result'
-```
-
-Creates a copy of the current Result instance with optional modifications to its data or request.
-
-Arguments:
-
-- `data` _Optional[Union[list, dict]], optional_ - The new data to be set in the copied Result.
-  If 'UNDEFINED',the original data is retained. Defaults to UNDEFINED.
-- `request` _Optional[dict], optional_ - The new request details to be set in the copied Result.
-  If 'UNDEFINED', the original request is retained. Defaults to UNDEFINED.
-  
-
-Returns:
-
-- `Result` - A new Result instance with the specified modifications.
 
 <a id="client.ibkr_client.IbkrClient"></a>
 
@@ -649,8 +626,8 @@ Arguments:
 - `exchange` _str, optional_ - Returns the exchange you want to receive data from.
 - `period` _str_ - Overall duration for which data should be returned. Default to 1w. Available time period– {1-30}min, {1-8}h, {1-1000}d, {1-792}w, {1-182}m, {1-15}y.
 - `bar` _str_ - Individual bars of data to be returned. Possible values– 1min, 2min, 3min, 5min, 10min, 15min, 30min, 1h, 2h, 3h, 4h, 8h, 1d, 1w, 1m.
-- `start_time` _datetime.datetime, optional_ - Starting date of the request duration.
 - `outside_rth` _bool, optional_ - Determine if you want data after regular trading hours.
+- `start_time` _datetime.datetime, optional_ - Starting date of the request duration.
   
 
 Notes:
@@ -688,6 +665,31 @@ Notes:
 
   - The first time a user makes a request to the /hmds/history endpoints will result in a 404 error. This initial request instantiates the historical market data services allowing future requests to return data. Subsequent requests will return data as expected.
 
+<a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbol"></a>
+
+### marketdata\_history\_by\_symbol
+
+```python
+def marketdata_history_by_symbol(
+        symbol: Union[str, StockQuery],
+        exchange: str = None,
+        period: str = None,
+        bar: str = None,
+        outside_rth: bool = None,
+        start_time: datetime.datetime = None) -> Result
+```
+
+Get historical market Data for given symbol, length of data is controlled by 'period' and 'bar'.
+
+Arguments:
+
+- `symbol` _Union[str, StockQuery]_ - StockQuery or str symbol for the ticker of interest.
+- `exchange` _str, optional_ - Returns the exchange you want to receive data from.
+- `period` _str_ - Overall duration for which data should be returned. Default to 1w. Available time period– {1-30}min, {1-8}h, {1-1000}d, {1-792}w, {1-182}m, {1-15}y.
+- `bar` _str_ - Individual bars of data to be returned. Possible values– 1min, 2min, 3min, 5min, 10min, 15min, 30min, 1h, 2h, 3h, 4h, 8h, 1d, 1w, 1m.
+- `outside_rth` _bool, optional_ - Determine if you want data after regular trading hours.
+- `start_time` _datetime.datetime, optional_ - Starting date of the request duration.
+
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbols"></a>
 
 ### marketdata\_history\_by\_symbols
@@ -702,6 +704,20 @@ def marketdata_history_by_symbols(
         start_time: datetime.datetime = None) -> dict
 ```
 
+An extended version of the marketdata_history_by_symbol method.
+
+For each StockQuery provided, it queries the marketdata history for the specified symbols in parallel. The results are then cleaned up and unified. Due to this grouping and post-processing, this method returns data directly without the Result dataclass.
+
+Arguments:
+
+- `queries` _List[StockQuery]_ - A list of StockQuery objects to specify filtering criteria for stocks.
+- `exchange` _str, optional_ - Returns the exchange you want to receive data from.
+- `period` _str_ - Overall duration for which data should be returned. Default to 1w. Available time period– {1-30}min, {1-8}h, {1-1000}d, {1-792}w, {1-182}m, {1-15}y.
+- `bar` _str_ - Individual bars of data to be returned. Possible values– 1min, 2min, 3min, 5min, 10min, 15min, 30min, 1h, 2h, 3h, 4h, 8h, 1d, 1w, 1m.
+- `outside_rth` _bool, optional_ - Determine if you want data after regular trading hours.
+- `start_time` _datetime.datetime, optional_ - Starting date of the request duration.
+  
+
 Notes:
 
   - This method returns data directly without the `Result` dataclass.
@@ -712,7 +728,7 @@ Notes:
 
 ```python
 @ensure_list_arg('conids')
-def marketdata_unsubscribe(conids: OneOrMany[int])
+def marketdata_unsubscribe(conids: OneOrMany[int]) -> List[Result]
 ```
 
 Cancel market data for given conid(s).
