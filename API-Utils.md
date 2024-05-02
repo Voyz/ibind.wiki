@@ -137,7 +137,8 @@ Arguments:
 
 Returns:
 
-  dict or list: A collection of results from the function executions, keyed by the same keys as
+-   Union[dict, list]: A collection of results from the function executions, keyed by the same keys as
   'requests' if it is a dictionary, or a list in the same order as the 'requests' list.
   The function returns results in a dictionary if 'requests' was a dictionary, and a list if  'requests' was a list.
+
 
