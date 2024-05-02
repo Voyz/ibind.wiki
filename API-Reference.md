@@ -1,10 +1,10 @@
 <a id="client.ibkr_client_mixins.accounts_mixin"></a>
 
-# Module `accounts_mixin`
+# Module accounts\_mixin
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin"></a>
 
-## `AccountsMixin`
+## AccountsMixin
 
 ```python
 class AccountsMixin()
@@ -14,7 +14,7 @@ https://ibkrcampus.com/ibkr-api-page/webapi-doc/#accounts
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.account_profit_and_loss"></a>
 
-#### `AccountsMixin.account_profit_and_loss`
+### account\_profit\_and\_loss
 
 ```python
 def account_profit_and_loss() -> Result
@@ -24,7 +24,7 @@ Returns an object containing PnL for the selected account and its models (if any
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.search_dynamic_account"></a>
 
-#### `AccountsMixin.search_dynamic_account`
+### search\_dynamic\_account
 
 ```python
 def search_dynamic_account(search_pattern: str) -> Result
@@ -43,7 +43,7 @@ Searches for broker accounts configured with the DYNACCT property using a specif
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.set_dynamic_account"></a>
 
-#### `AccountsMixin.set_dynamic_account`
+### set\_dynamic\_account
 
 ```python
 def set_dynamic_account(account_id: str) -> Result
@@ -62,7 +62,7 @@ Set the active dynamic account. Values retrieved from Search Dynamic Account.
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.signatures_and_owners"></a>
 
-#### `AccountsMixin.signatures_and_owners`
+### signatures\_and\_owners
 
 ```python
 def signatures_and_owners(account_id: str = None) -> Result
@@ -76,7 +76,7 @@ Receive a list of all applicant names on the account and for which account and e
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.switch_account"></a>
 
-#### `AccountsMixin.switch_account`
+### switch\_account
 
 ```python
 def switch_account(account_id: str) -> Result
@@ -92,7 +92,7 @@ Only available for financial advisors and multi-account structures.
 
 <a id="client.ibkr_client_mixins.accounts_mixin.AccountsMixin.receive_brokerage_accounts"></a>
 
-#### `AccountsMixin.receive_brokerage_accounts`
+### receive\_brokerage\_accounts
 
 ```python
 def receive_brokerage_accounts() -> Result
@@ -102,11 +102,11 @@ Returns a list of accounts the user has trading access to, their respective alia
 
 <a id="client.ibkr_client_mixins.contract_mixin"></a>
 
-# Module `contract_mixin`
+# Module contract\_mixin
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin"></a>
 
-## `ContractMixin`
+## ContractMixin
 
 ```python
 class ContractMixin()
@@ -116,7 +116,7 @@ https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#contract
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.security_definition_by_conid"></a>
 
-#### `ContractMixin.security_definition_by_conid`
+### security\_definition\_by\_conid
 
 ```python
 @ensure_list_arg('conids')
@@ -131,7 +131,7 @@ Returns a list of security definitions for the given conids.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.all_conids_by_exchange"></a>
 
-#### `ContractMixin.all_conids_by_exchange`
+### all\_conids\_by\_exchange
 
 ```python
 def all_conids_by_exchange(exchange: str) -> Result
@@ -147,7 +147,7 @@ Note: This is only available for Stock contracts.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.contract_information_by_conid"></a>
 
-#### `ContractMixin.contract_information_by_conid`
+### contract\_information\_by\_conid
 
 ```python
 def contract_information_by_conid(conid: str) -> Result
@@ -161,7 +161,7 @@ Requests full contract details for the given conid.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_pairs"></a>
 
-#### `ContractMixin.currency_pairs`
+### currency\_pairs
 
 ```python
 def currency_pairs(currency: str) -> Result
@@ -175,7 +175,7 @@ Obtains available currency pairs corresponding to the given target currency.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.currency_exchange_rate"></a>
 
-#### `ContractMixin.currency_exchange_rate`
+### currency\_exchange\_rate
 
 ```python
 def currency_exchange_rate(source: str, target: str) -> Result
@@ -190,7 +190,7 @@ Obtains the exchange rates of the currency pair.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.info_and_rules_by_conid"></a>
 
-#### `ContractMixin.info_and_rules_by_conid`
+### info\_and\_rules\_by\_conid
 
 ```python
 def info_and_rules_by_conid(conid: str, is_buy: bool) -> Result
@@ -205,7 +205,7 @@ Returns both contract info and rules from a single endpoint.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.algo_params_by_conid"></a>
 
-#### `ContractMixin.algo_params_by_conid`
+### algo\_params\_by\_conid
 
 ```python
 def algo_params_by_conid(conid: str,
@@ -225,7 +225,7 @@ Returns supported IB Algos for contract.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.search_bond_filter_information"></a>
 
-#### `ContractMixin.search_bond_filter_information`
+### search\_bond\_filter\_information
 
 ```python
 def search_bond_filter_information(symbol: str, issuer_id: str) -> Result
@@ -240,7 +240,7 @@ Request a list of filters relating to a given Bond issuerID.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_by_symbol"></a>
 
-#### `ContractMixin.search_contract_by_symbol`
+### search\_contract\_by\_symbol
 
 ```python
 def search_contract_by_symbol(symbol: str,
@@ -258,7 +258,7 @@ Search by underlying symbol or company name. Relays back what derivative contrac
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.search_contract_rules"></a>
 
-#### `ContractMixin.search_contract_rules`
+### search\_contract\_rules
 
 ```python
 def search_contract_rules(conid: int,
@@ -280,7 +280,7 @@ Returns trading related rules for a specific contract and side.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.search_secdef_info_by_conid"></a>
 
-#### `ContractMixin.search_secdef_info_by_conid`
+### search\_secdef\_info\_by\_conid
 
 ```python
 def search_secdef_info_by_conid(conid: str,
@@ -306,7 +306,7 @@ Provides Contract Details of Futures, Options, Warrants, Cash and CFDs based on 
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.search_strikes_by_conid"></a>
 
-#### `ContractMixin.search_strikes_by_conid`
+### search\_strikes\_by\_conid
 
 ```python
 def search_strikes_by_conid(conid: str,
@@ -326,7 +326,7 @@ Query to receive a list of potential strikes supported for a given underlying.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.security_future_by_symbol"></a>
 
-#### `ContractMixin.security_future_by_symbol`
+### security\_future\_by\_symbol
 
 ```python
 @ensure_list_arg('symbols')
@@ -341,7 +341,7 @@ Returns a list of non-expired future contracts for given symbol(s).
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.security_stocks_by_symbol"></a>
 
-#### `ContractMixin.security_stocks_by_symbol`
+### security\_stocks\_by\_symbol
 
 ```python
 @ensure_list_arg('queries')
@@ -374,7 +374,7 @@ these queries to filter and return the relevant stock data.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.stock_conid_by_symbol"></a>
 
-#### `ContractMixin.stock_conid_by_symbol`
+### stock\_conid\_by\_symbol
 
 ```python
 @ensure_list_arg('queries')
@@ -413,7 +413,7 @@ a RuntimeError is raised to prevent ambiguity in conid selection.
 
 <a id="client.ibkr_client_mixins.contract_mixin.ContractMixin.trading_schedule_by_symbol"></a>
 
-#### `ContractMixin.trading_schedule_by_symbol`
+### trading\_schedule\_by\_symbol
 
 ```python
 def trading_schedule_by_symbol(asset_class: str,
@@ -433,11 +433,11 @@ Returns the trading schedule up to a month for the requested contract.
 
 <a id="client.ibkr_client_mixins.marketdata_mixin"></a>
 
-# Module `marketdata_mixin`
+# Module marketdata\_mixin
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin"></a>
 
-## `MarketdataMixin`
+## MarketdataMixin
 
 ```python
 class MarketdataMixin()
@@ -447,7 +447,7 @@ https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#md
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.live_marketdata_snapshot"></a>
 
-#### `MarketdataMixin.live_marketdata_snapshot`
+### live\_marketdata\_snapshot
 
 ```python
 @ensure_list_arg('conids')
@@ -472,7 +472,7 @@ A pre-flight request must be made prior to ever receiving data.
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.regulatory_snapshot"></a>
 
-#### `MarketdataMixin.regulatory_snapshot`
+### regulatory\_snapshot
 
 ```python
 def regulatory_snapshot(conid: str) -> Result
@@ -494,7 +494,7 @@ WARNING: Each regulatory snapshot made will incur a fee of $0.01 USD to the acco
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_conid"></a>
 
-#### `MarketdataMixin.marketdata_history_by_conid`
+### marketdata\_history\_by\_conid
 
 ```python
 def marketdata_history_by_conid(
@@ -524,7 +524,7 @@ Get historical market Data for given conid, length of data is controlled by 'per
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.historical_marketdata_beta"></a>
 
-#### `MarketdataMixin.historical_marketdata_beta`
+### historical\_marketdata\_beta
 
 ```python
 def historical_marketdata_beta(conid: str,
@@ -555,7 +555,7 @@ Using a direct connection to the market data farm, will provide a list of histor
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_history_by_symbols"></a>
 
-#### `MarketdataMixin.marketdata_history_by_symbols`
+### marketdata\_history\_by\_symbols
 
 ```python
 @ensure_list_arg('queries')
@@ -573,7 +573,7 @@ def marketdata_history_by_symbols(
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe"></a>
 
-#### `MarketdataMixin.marketdata_unsubscribe`
+### marketdata\_unsubscribe
 
 ```python
 @ensure_list_arg('conids')
@@ -588,7 +588,7 @@ Cancel market data for given conid(s).
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe_all"></a>
 
-#### `MarketdataMixin.marketdata_unsubscribe_all`
+### marketdata\_unsubscribe\_all
 
 ```python
 def marketdata_unsubscribe_all() -> Result
@@ -598,11 +598,11 @@ Cancel all market data request(s). To cancel market data for a specific conid, s
 
 <a id="client.ibkr_client_mixins.order_mixin"></a>
 
-# Module `order_mixin`
+# Module order\_mixin
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin"></a>
 
-## `OrderMixin`
+## OrderMixin
 
 ```python
 class OrderMixin()
@@ -613,7 +613,7 @@ https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#orders
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.live_orders"></a>
 
-#### `OrderMixin.live_orders`
+### live\_orders
 
 ```python
 @ensure_list_arg('filters')
@@ -657,7 +657,7 @@ Retrieves live orders with optional filtering. The filters, if provided, should 
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.order_status"></a>
 
-#### `OrderMixin.order_status`
+### order\_status
 
 ```python
 def order_status(order_id: str) -> Result
@@ -671,7 +671,7 @@ Retrieve the given status of an individual order using the orderId returned by t
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.trades"></a>
 
-#### `OrderMixin.trades`
+### trades
 
 ```python
 def trades(days: str = None, account_id: str = None) -> Result
@@ -686,7 +686,7 @@ Returns a list of trades for the currently selected account for current day and 
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.place_order"></a>
 
-#### `OrderMixin.place_order`
+### place\_order
 
 ```python
 def place_order(order_request: dict,
@@ -713,7 +713,7 @@ When connected to an IServer Brokerage Session, this endpoint will allow you to 
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.reply"></a>
 
-#### `OrderMixin.reply`
+### reply
 
 ```python
 def reply(reply_id, confirmed: bool) -> Result
@@ -730,7 +730,7 @@ Many of the warning notifications within the Client Portal API can be disabled.
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.whatif_order"></a>
 
-#### `OrderMixin.whatif_order`
+### whatif\_order
 
 ```python
 def whatif_order(order_request: dict, account_id: str) -> Result
@@ -749,7 +749,7 @@ The body content of the /whatif endpoint will follow the same structure as the s
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.cancel_order"></a>
 
-#### `OrderMixin.cancel_order`
+### cancel\_order
 
 ```python
 def cancel_order(order_id: str, account_id: str = None) -> Result
@@ -767,7 +767,7 @@ Use /iservers/account/orders endpoint to review open-order(s) and get latest ord
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.modify_order"></a>
 
-#### `OrderMixin.modify_order`
+### modify\_order
 
 ```python
 def modify_order(order_id: str,
@@ -790,7 +790,7 @@ Use /iservers/account/orders endpoint to review open-order(s).
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.suppress_messages"></a>
 
-#### `OrderMixin.suppress_messages`
+### suppress\_messages
 
 ```python
 def suppress_messages(message_ids: List[str]) -> Result
@@ -804,7 +804,7 @@ Disables a messageId, or series of messageIds, that will no longer prompt the us
 
 <a id="client.ibkr_client_mixins.order_mixin.OrderMixin.reset_suppressed_messages"></a>
 
-#### `OrderMixin.reset_suppressed_messages`
+### reset\_suppressed\_messages
 
 ```python
 def reset_suppressed_messages() -> Result
@@ -814,11 +814,11 @@ Resets all messages disabled by the Suppress Messages endpoint.
 
 <a id="client.ibkr_client_mixins.portfolio_mixin"></a>
 
-# Module `portfolio_mixin`
+# Module portfolio\_mixin
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin"></a>
 
-## `PortfolioMixin`
+## PortfolioMixin
 
 ```python
 class PortfolioMixin()
@@ -826,7 +826,7 @@ class PortfolioMixin()
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_accounts"></a>
 
-#### `PortfolioMixin.portfolio_accounts`
+### portfolio\_accounts
 
 ```python
 def portfolio_accounts() -> Result
@@ -836,7 +836,7 @@ In non-tiered account structures, returns a list of accounts for which the user 
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_subaccounts"></a>
 
-#### `PortfolioMixin.portfolio_subaccounts`
+### portfolio\_subaccounts
 
 ```python
 def portfolio_subaccounts() -> Result
@@ -846,7 +846,7 @@ Used in tiered account structures (such as Financial Advisor and IBroker Account
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.large_portfolio_subaccounts"></a>
 
-#### `PortfolioMixin.large_portfolio_subaccounts`
+### large\_portfolio\_subaccounts
 
 ```python
 def large_portfolio_subaccounts(page: int = 0) -> Result
@@ -856,7 +856,7 @@ Used in tiered account structures (such as Financial Advisor and IBroker Account
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_information"></a>
 
-#### `PortfolioMixin.portfolio_account_information`
+### portfolio\_account\_information
 
 ```python
 def portfolio_account_information(account_id: str = None) -> Result
@@ -870,7 +870,7 @@ Account information related to account Id. /portfolio/accounts or /portfolio/sub
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocation"></a>
 
-#### `PortfolioMixin.portfolio_account_allocation`
+### portfolio\_account\_allocation
 
 ```python
 def portfolio_account_allocation(account_id: str = None) -> Result
@@ -884,7 +884,7 @@ Information about the account's portfolio allocation by Asset Class, Industry an
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_account_allocations"></a>
 
-#### `PortfolioMixin.portfolio_account_allocations`
+### portfolio\_account\_allocations
 
 ```python
 @ensure_list_arg('account_ids')
@@ -899,7 +899,7 @@ Similar to /portfolio/{accountId}/allocation but returns a consolidated view of 
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions"></a>
 
-#### `PortfolioMixin.positions`
+### positions
 
 ```python
 def positions(account_id: str = None,
@@ -923,7 +923,7 @@ Returns a list of positions for the given account. The endpoint supports paging,
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.positions_by_conid"></a>
 
-#### `PortfolioMixin.positions_by_conid`
+### positions\_by\_conid
 
 ```python
 def positions_by_conid(account_id: str, conid: str) -> Result
@@ -938,7 +938,7 @@ Returns a list containing position details only for the specified conid.
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.invalidate_backend_portfolio_cache"></a>
 
-#### `PortfolioMixin.invalidate_backend_portfolio_cache`
+### invalidate\_backend\_portfolio\_cache
 
 ```python
 def invalidate_backend_portfolio_cache(account_id: str = None) -> Result
@@ -952,7 +952,7 @@ Invalidates the cached value for your portfolio’s positions and calls the /por
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.portfolio_summary"></a>
 
-#### `PortfolioMixin.portfolio_summary`
+### portfolio\_summary
 
 ```python
 def portfolio_summary(account_id: str = None) -> Result
@@ -966,7 +966,7 @@ Information regarding settled cash, cash balances, etc. in the account’s base 
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.get_ledger"></a>
 
-#### `PortfolioMixin.get_ledger`
+### get\_ledger
 
 ```python
 def get_ledger(account_id: str = None) -> Result
@@ -980,7 +980,7 @@ Information regarding settled cash, cash balances, etc. in the account’s base 
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.position_and_contract_info"></a>
 
-#### `PortfolioMixin.position_and_contract_info`
+### position\_and\_contract\_info
 
 ```python
 def position_and_contract_info(conid: str) -> Result
@@ -994,7 +994,7 @@ Returns an object containing information about a given position along with its c
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.account_performance"></a>
 
-#### `PortfolioMixin.account_performance`
+### account\_performance
 
 ```python
 @ensure_list_arg('account_ids')
@@ -1010,7 +1010,7 @@ Returns the performance (MTM) for the given accounts, if more than one account i
 
 <a id="client.ibkr_client_mixins.portfolio_mixin.PortfolioMixin.transaction_history"></a>
 
-#### `PortfolioMixin.transaction_history`
+### transaction\_history
 
 ```python
 @ensure_list_arg('account_ids', 'conids')
@@ -1031,11 +1031,11 @@ Transaction history for a given number of conids and accounts. Types of transact
 
 <a id="client.ibkr_client_mixins.scanner_mixin"></a>
 
-# Module `scanner_mixin`
+# Module scanner\_mixin
 
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin"></a>
 
-## `ScannerMixin`
+## ScannerMixin
 
 ```python
 class ScannerMixin()
@@ -1043,7 +1043,7 @@ class ScannerMixin()
 
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin.scanner_parameters"></a>
 
-#### `ScannerMixin.scanner_parameters`
+### scanner\_parameters
 
 ```python
 def scanner_parameters() -> Result
@@ -1053,7 +1053,7 @@ Returns an xml file containing all available parameters to be sent for the Iserv
 
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin.market_scanner"></a>
 
-#### `ScannerMixin.market_scanner`
+### market\_scanner
 
 ```python
 def market_scanner(instrument: str,
@@ -1076,7 +1076,7 @@ Users can receive a maximum of 50 contracts from 1 request.
 
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_scanner_parameters"></a>
 
-#### `ScannerMixin.hmds_scanner_parameters`
+### hmds\_scanner\_parameters
 
 ```python
 def hmds_scanner_parameters() -> Result
@@ -1086,7 +1086,7 @@ Query the parameter list for the HMDS market scanner.
 
 <a id="client.ibkr_client_mixins.scanner_mixin.ScannerMixin.hmds_market_scanner"></a>
 
-#### `ScannerMixin.hmds_market_scanner`
+### hmds\_market\_scanner
 
 ```python
 def hmds_market_scanner(instrument: str,
@@ -1111,11 +1111,11 @@ Can return a maximum of 250 contracts.
 
 <a id="client.ibkr_client_mixins.session_mixin"></a>
 
-# Module `session_mixin`
+# Module session\_mixin
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin"></a>
 
-## `SessionMixin`
+## SessionMixin
 
 ```python
 class SessionMixin()
@@ -1123,7 +1123,7 @@ class SessionMixin()
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.authentication_status"></a>
 
-#### `SessionMixin.authentication_status`
+### authentication\_status
 
 ```python
 def authentication_status() -> Result
@@ -1133,7 +1133,7 @@ Current Authentication status to the Brokerage system. Market Data and Trading i
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.initialize_brokerage_session"></a>
 
-#### `SessionMixin.initialize_brokerage_session`
+### initialize\_brokerage\_session
 
 ```python
 def initialize_brokerage_session(publish: bool, compete: bool) -> Result
@@ -1149,7 +1149,7 @@ NOTE: This is essential for using all /iserver endpoints, including access to tr
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.logout"></a>
 
-#### `SessionMixin.logout`
+### logout
 
 ```python
 def logout() -> Result
@@ -1159,7 +1159,7 @@ Logs the user out of the gateway session. Any further activity requires re-authe
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.tickle"></a>
 
-#### `SessionMixin.tickle`
+### tickle
 
 ```python
 def tickle() -> Result
@@ -1169,7 +1169,7 @@ If the gateway has not received any requests for several minutes an open session
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.reauthenticate"></a>
 
-#### `SessionMixin.reauthenticate`
+### reauthenticate
 
 ```python
 def reauthenticate() -> Result
@@ -1180,7 +1180,7 @@ All interest in reauthenticating the gateway session should be handled using the
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.validate"></a>
 
-#### `SessionMixin.validate`
+### validate
 
 ```python
 def validate() -> Result
@@ -1190,7 +1190,7 @@ Validates the current session for the SSO user.
 
 <a id="client.ibkr_client_mixins.session_mixin.SessionMixin.check_health"></a>
 
-#### `SessionMixin.check_health`
+### check\_health
 
 ```python
 def check_health()
@@ -1212,11 +1212,11 @@ It also checks for any competing connections and the connection status.
 
 <a id="client.ibkr_client_mixins.watchlist_mixin"></a>
 
-# Module `watchlist_mixin`
+# Module watchlist\_mixin
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin"></a>
 
-## `WatchlistMixin`
+## WatchlistMixin
 
 ```python
 class WatchlistMixin()
@@ -1224,7 +1224,7 @@ class WatchlistMixin()
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.create_watchlist"></a>
 
-#### `WatchlistMixin.create_watchlist`
+### create\_watchlist
 
 ```python
 def create_watchlist(id: str, name: str,
@@ -1243,7 +1243,7 @@ Create a watchlist to monitor a series of contracts.
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_all_watchlists"></a>
 
-#### `WatchlistMixin.get_all_watchlists`
+### get\_all\_watchlists
 
 ```python
 def get_all_watchlists(sc: str = 'USER_WATCHLIST') -> Result
@@ -1257,7 +1257,7 @@ Retrieve a list of all available watchlists for the account.
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.get_watchlist_information"></a>
 
-#### `WatchlistMixin.get_watchlist_information`
+### get\_watchlist\_information
 
 ```python
 def get_watchlist_information(id: str) -> Result
@@ -1271,7 +1271,7 @@ Request the contracts listed in a particular watchlist.
 
 <a id="client.ibkr_client_mixins.watchlist_mixin.WatchlistMixin.delete_watchlist"></a>
 
-#### `WatchlistMixin.delete_watchlist`
+### delete\_watchlist
 
 ```python
 def delete_watchlist(id: str) -> Result
