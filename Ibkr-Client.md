@@ -12,6 +12,8 @@ ibkr_client = IbkrClient()
 ibkr_client.tickle()
 ```
 
+See example ["rest_01_basic"][rest_01_basic] for a quick showcase of the basic REST setup.
+
 The `IbkrClient` class is a concrete implementation of the abstract [`RestClient`][rest-client.py] class. 
 
 The `RestClient` provides a boilerplate support for common REST methods: `GET`, `POST` and `DELETE`, and handles the request/response processing of all API methods declared in the `IbkrClient`.
@@ -146,6 +148,8 @@ Note:
 * You can mix `str` and `StockQuery` arguments, eg.: `security_stocks_by_symbol(['AAPL', StockQuery('GOOG')])`
 * Same rules apply to all other methods using `StockQuery` parameters.
 
+See example ["rest_03_stock_querying"][rest_03_stock_querying] which demonstrates various usages of StockQuery.
+
 ## <a name="stock_conid_by_symbol"></a> stock_conid_by_symbol
 
 Most of the IBKR endpoints require us to specify securities' numerical contract IDs (usually shortened to _conid_) rather than symbols.
@@ -162,7 +166,9 @@ ibkr_client.contract_information_by_conid(265598) # VALID
 * This ensures that there is no ambiguity when searching for conids.
 
 Note:
-* This one instrument and one contract limitation is not present in the `security_stocks_by_symbol` method.
+* This "one-instrument and one-contract" limitation is not present in the `security_stocks_by_symbol` method.
+
+See example ["rest_03_stock_querying"][rest_03_stock_querying] for querying conid from a symbol.
 
 Eg.:
 ```python
@@ -242,6 +248,8 @@ Both of these requests took approximately the same amount of time to execute, du
 
 This method imposes a limit of 5 parallel requests per second due to IBKR rate limiting.
 
+See example ["rest_05_marketdata_history"][rest_05_marketdata_history] for various example of Market Data History queries and the execution time differences between these.
+
 ## <a name="marketdata_unsubscribe"></a> marketdata_unsubscribe
 
 The `/iserver/marketdata/unsubscribe` endpoint allows for only one conid to be unsubscribed from at a time. 
@@ -305,6 +313,8 @@ ibkr_client = IbkrClient()
 ibkr_client.place_order(order_request, ...)
 ```
 
+See example ["rest_04_place_order"][rest_04_place_order] which demonstrates creating an order_request and placing an order.
+
 ## <a name="modify_order"></a> modify_order
 
 `modify_order` method follows the same question-handling logic as [`place_order`](#place-order). 
@@ -332,3 +342,12 @@ Learn about the [IbkrWsClient][ibkr-ws-client-docs].
 [place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
 [dataclass]: https://docs.python.org/3/library/dataclasses.html
 [ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
+
+[rest_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/rest_01_basic.py
+[rest_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/rest_02_intermediate.py
+[rest_03_stock_querying]: https://github.com/Voyz/ibind/blob/master/examples/rest_03_stock_querying.py
+[rest_04_place_order]: https://github.com/Voyz/ibind/blob/master/examples/rest_04_place_order.py
+[rest_05_marketdata_history]: https://github.com/Voyz/ibind/blob/master/examples/rest_05_marketdata_history.py
+[ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
+[ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
+[ws_03_market_history]: https://github.com/Voyz/ibind/blob/master/examples/ws_03_market_history.py
