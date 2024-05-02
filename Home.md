@@ -32,6 +32,16 @@ This Wiki is the official documentation of IBind.
   * [API Reference - IbkrWsClient][api-ibkr-ws-client] 
   * [API Reference - Utils][api-utils] 
 
+Additionally, see the [Examples][examples] directory for various example usages:
+
+* [rest_01_basic][rest_01_basic]
+* [rest_02_intermediate][rest_02_intermediate]
+* [rest_03_stock_querying][rest_03_stock_querying]
+* [rest_04_place_order][rest_04_place_order]
+* [rest_05_marketdata_history][rest_05_marketdata_history]
+* [ws_01_basic][ws_01_basic]
+* [ws_02_intermediate][ws_02_intermediate]
+* [ws_03_market_history][ws_03_market_history]
 
 
 ----
@@ -50,6 +60,16 @@ Learn about [Installation][installation].
 [api-ibkr-client]: https://github.com/Voyz/ibind/wiki/API-Reference-%E2%80%90-IbkrClient
 [api-ibkr-ws-client]: https://github.com/Voyz/ibind/wiki/API-Reference-%E2%80%90-IbkrWsClient
 [api-utils]: https://github.com/Voyz/ibind/wiki/API-Reference-%E2%80%90-Utils
+[examples]: https://github.com/Voyz/ibind/tree/master/examples
 
 [ibkr-api]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/
 [issues]: https://github.com/Voyz/ibind/issues
+
+[rest_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/rest_01_basic.py
+[rest_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/rest_02_intermediate.py
+[rest_03_stock_querying]: https://github.com/Voyz/ibind/blob/master/examples/rest_03_stock_querying.py
+[rest_04_place_order]: https://github.com/Voyz/ibind/blob/master/examples/rest_04_place_order.py
+[rest_05_marketdata_history]: https://github.com/Voyz/ibind/blob/master/examples/rest_05_marketdata_history.py
+[ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
+[ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
+[ws_03_market_history]: https://github.com/Voyz/ibind/blob/master/examples/ws_03_market_history.py
