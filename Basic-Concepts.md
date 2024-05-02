@@ -14,6 +14,11 @@ We recommend using [IBeam][ibeam] to automate and simplify starting the Gateway 
 
 [IBeam][ibeam] (the authentication tool) is also built and maintained by the authors of IBind (this Python client library), and the two projects are meant to support one another.
 
+----
+#### Next
+
+Learn about the [IbkrClient][ibkr-client-docs].
+
 [ibkr-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Client
 [ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
 [ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
