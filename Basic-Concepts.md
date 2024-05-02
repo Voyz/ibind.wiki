@@ -21,8 +21,8 @@ You need to have a running Java-based [Client Portal Gateway][gateway] in order 
 
 We recommend using [IBeam][ibeam] to automate and simplify starting the Gateway and keeping it alive. 
 <p align="left">
-    <a id="ibeam" href="#ibeam">
-        <img src="https://github.com/Voyz/ibeam/blob/master/media/ibeam_logo.png" alt="IBeam logo" title="IBeam logo" width="600"/>
+    <a id="ibeam" href="https://github.com/Voyz/ibeam">
+        <img src="https://github.com/Voyz/ibeam/blob/master/media/ibeam_logo.png" alt="IBeam logo" title="IBeam logo" width="300"/>
     </a>
 </p>
 
