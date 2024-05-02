@@ -1,6 +1,9 @@
 # IbkrWsClient
 
-The IbkrWsClient class provides an interface to the [IBKR WebSocket API][ibkr-websocket].
+The `IbkrWsClient` class provides an interface to the [IBKR WebSocket API][ibkr-websocket].
+
+It shares some basic configuration with the `IbkrClient`. See [IBind Configuration - Construction Parameters][ibind-configuration-construction-parameters] section for more.
+
 
 `IbkrWsClient` is a concrete implementation of the `WsClient` abstract base class, which is a collection of features that facilitate utilising a WebSocket API:
 
@@ -235,6 +238,7 @@ You can modify the following parameters to adjust this behaviour:
 
 Learn about the [Advanced WebSocket][advanced-websocket].
 
+[ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
 [advanced-websocket]: https://github.com/Voyz/ibind/wiki/Advanced-WebSocket
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
