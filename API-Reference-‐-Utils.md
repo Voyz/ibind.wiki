@@ -116,7 +116,7 @@ Arguments:
 def execute_in_parallel(func: callable,
                         requests: Union[List[dict], Dict[str, dict]],
                         max_workers: int = None,
-                        max_per_second: int = 20)
+                        max_per_second: int = 20) -> Union[dict, list]
 ```
 
 Executes a function in parallel using multiple sets of arguments with rate limiting.
@@ -137,8 +137,7 @@ Arguments:
 
 Returns:
 
--   Union[dict, list]: A collection of results from the function executions, keyed by the same keys as
+  Union[dict, list]: A collection of results from the function executions, keyed by the same keys as
   'requests' if it is a dictionary, or a list in the same order as the 'requests' list.
   The function returns results in a dictionary if 'requests' was a dictionary, and a list if  'requests' was a list.
-
 
