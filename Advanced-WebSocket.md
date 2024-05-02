@@ -23,6 +23,9 @@ signal.signal(signal.SIGINT, stop)
 signal.signal(signal.SIGTERM, stop)
 ```
 
+See examples ["ws_02_intermediate"][ws_02_intermediate] and ["ws_03_market_history"][ws_03_market_history] which demonstrate advanced lifecycle management.
+
+
 # <a name="advanced-subscribing-and-unsubscribing"></a> Advanced Subscribing and Unsubscribing
 
 While most IBKR WebSocket API channels follow the payload structure described in the [IbkrWsClient - Subscribing and Unsubscribing][subscribing-and-unsubscribing] section, there are some exceptions that need to be handled on a case-by-case basis.
@@ -154,6 +157,13 @@ signal.signal(signal.SIGTERM, stop)
 
 Only with this code implemented, it may be reasonable to start testing the Historical Market Data channel.
 
+See example ["ws_03_market_history"][ws_03_market_history] which demonstrates using the Historical Market Data channel.
+
+
 [signal]: https://docs.python.org/3/library/signal.html
 [subscribing-and-unsubscribing]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client#-subscribing-and-unsubscribing
 [historical-market-data-ibkr]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-sub-historical-data
+
+[ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
+[ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
+[ws_03_market_history]: https://github.com/Voyz/ibind/blob/master/examples/ws_03_market_history.py
