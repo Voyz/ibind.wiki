@@ -20,6 +20,11 @@ Their usage differs substantially. Users are encouraged to familiarise themselve
 You need to have a running Java-based [Client Portal Gateway][gateway] in order to successfully communicate with the IBKR CP Web API. 
 
 We recommend using [IBeam][ibeam] to automate and simplify starting the Gateway and keeping it alive. 
+<p align="left">
+    <a id="ibeam" href="#ibeam">
+        <img src="https://github.com/Voyz/ibeam/blob/master/media/ibeam_logo.png" alt="IBeam logo" title="IBeam logo" width="600"/>
+    </a>
+</p>
 
 [IBeam][ibeam] (the authentication tool) is also built and maintained by the authors of IBind (this Python client library), and the two projects are meant to support one another.
 
