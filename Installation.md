@@ -11,6 +11,12 @@ You need to have a running Java-based [Client Portal Gateway][gateway] in order 
 
 We recommend using [IBeam][ibeam] to automate and simplify starting the Gateway and keeping it alive. 
 
+<p align="left">
+    <a id="ibeam" href="https://github.com/Voyz/ibeam">
+        <img src="https://github.com/Voyz/ibeam/blob/master/media/ibeam_logo.png" alt="IBeam logo" title="IBeam logo" width="300"/>
+    </a>
+</p>
+
 [IBeam][ibeam] (the authentication tool) is also built and maintained by the authors of IBind (this Python client library), and the two projects are meant to support one another.
 
 # Verify the Installation
