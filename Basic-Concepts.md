@@ -2,7 +2,16 @@
 IBind's core functionality consists of two client classes:
 
 * [`IbkrClient`][ibkr-client-docs] - for [IBKR REST API][ibkr-endpoints]
+  
+  Using the `IbkrClient` requires constructing it with appropriate arguments, then calling the API methods.
+
 * [`IbkrWsClient`][ibkr-ws-client-docs] - for [IBKR WebSocket API][ibkr-websockets]
+  
+  Using the `IbkrWsClient` involves handling three areas:
+
+  * Managing its lifecycle. It is asynchronous and it will run on a separate thread, hence we need to construct it, start it and then manage its lifecycle on the originating thread.
+  * Subscribing and unsubscribing. It is subscription-based, hence we need to specify which channels we want to subscribe to and remember to unsubscribe later.
+  * Consuming data. It uses a queue system, hence we need to access these queues and consume their data.
 
 Their usage differs substantially. Users are encouraged to familiarise themselves with the `IbkrClient` class first.
 
