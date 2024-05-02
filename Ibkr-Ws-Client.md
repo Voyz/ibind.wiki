@@ -13,6 +13,8 @@ On top of these base functionalities, the `IbkrWsClient` implements message proc
 
 ### Basic Example
 
+See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various usages of the WebSocket setup.
+
 ```python
 from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
 
@@ -238,3 +240,6 @@ Learn about the [Advanced WebSocket][advanced-websocket].
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
 [trades-data-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-trades-sub
 [queue]: https://docs.python.org/3/library/queue.html#queue.Queue
+
+[ws_01_basic]: https://github.com/Voyz/ibind/blob/master/examples/ws_01_basic.py
+[ws_02_intermediate]: https://github.com/Voyz/ibind/blob/master/examples/ws_02_intermediate.py
