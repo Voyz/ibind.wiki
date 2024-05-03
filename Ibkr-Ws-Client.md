@@ -21,38 +21,33 @@ See [API Reference - IbkrWsClient][api-ibkr-ws-client] for more.
 See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various types of the WebSocket setup.
 
 ```python
-from ibind import IbkrWsKey, IbkrClient, IbkrWsClient, ibind_logs_initialize
+from ibind import IbkrWsKey, IbkrWsClient, ibind_logs_initialize
 
-ibind_logs_initialize()
+# Initialise the logger
+ibind_logs_initialize(log_to_file=False)
 
-# create the clients
-client = IbkrClient()
-ws_client = IbkrWsClient(ibkr_client=client)
+# Construct the client
+ws_client = IbkrWsClient(start=True)
 
-# start the IbkrWsClient's thread
-ws_client.start()
+# Choose the WebSocket channel
+ibkr_ws_key = IbkrWsKey.PNL
 
-# acquire a queue accessor
-qa = ws_client.new_queue_accessor(IbkrWsKey.ORDERS)
+# Subscribe to the PNL channel
+ws_client.subscribe(channel=ibkr_ws_key.channel)
 
-# subscribe to a channel
-ws_client.subscribe(channel='or', data=None, needs_confirmation=False)
-
-# consume the data
+# Wait for new items in the PNL queue.
 while True:
     try:
-        if qa.empty():
-            continue
-
-        print(qa.get())
+        while not ws_client.empty(ibkr_ws_key):
+            print(ws_client.get(ibkr_ws_key))
 
     except KeyboardInterrupt:
+        print('KeyboardInterrupt')
         break
 
-# tidy up
-ws_client.unsubscribe(channel='or', data=None, needs_confirmation=False)
+# Unsubscribe from the PNL channel and shutdown the client
+ws_client.unsubscribe(channel=ibkr_ws_key.channel)
 
-# shut down the worker thread
 ws_client.shutdown()
 ```
 
@@ -75,11 +70,8 @@ from ibind import IbkrClient, IbkrWsClient, ibind_logs_initialize
 
 ibind_logs_initialize()
 
-client = IbkrClient()
-ws_client = IbkrWsClient(ibkr_client=client)
+ws_client = IbkrWsClient()
 ```
-
-Note that we pass an instance of `IbkrClient` class as an argument. This is due to the fact that IBKR WebSocket API requires us to utilise the `tickle` REST endpoint in order to authenticate when connecting. `IbkrWsClient` uses the `IbkrClient` to handle this automatically.
 
 Having done that, we can manage the `IbkrWsClient`'s lifecycle:
 
@@ -103,6 +95,15 @@ True
 2024-04-26 17:02:36,366|I| IbkrWsClient: Gracefully stopped
 False
 ```
+
+Note:
+* Passing an optional constructor argument `start=True` will cause the worker thread to start automatically when constructed.
+
+#### IbkrClient in IbkrWsClient
+IBKR WebSocket API requires us to utilise the `tickle` REST endpoint in order to authenticate when connecting. `IbkrWsClient` accepts an instance of `IbkrClient` as a parameter in order to use it to handle this authentication automatically. 
+
+For simple cases, an instance of `IbkrClient` is created automatically upon construction using the same common parameters as the `IbkrWsClient` if none is provided as a parameter. In production, it is recommended that `IbkrClient` is created explicitly and passed as an argument.
+
 ## <a name="subscribing-and-unsubscribing"></a> Subscribing and Unsubscribing
 
 If we check the [IBKR WebSocket documentation][ibkr-websocket], we learn that interacting with the IBKR WebSocket channels involves sending appropriate string payloads over the WebSocket API. These payloads usually:
@@ -131,7 +132,7 @@ This translates to:
 We subscribe to this channel using `IbkrWsClient` in the following fashion:
 
 ```python
-ws_client.subscribe(channel='or', data=None, needs_confirmation=False)
+ws_client.subscribe(channel='or', data=None)
 ```
 
 ### Trades Data example
@@ -150,12 +151,16 @@ This translates to:
 We subscribe to this channel using `IbkrWsClient` in the following fashion:
 
 ```python
-ws_client.subscribe(channel='tr', data={'realtimeUpdatesOnly': True, 'days': 5}, needs_confirmation=False)
+ws_client.subscribe(channel='tr', data={'realtimeUpdatesOnly': True, 'days': 5})
 ```
 
 ### Receiving Confirmation
 
 The `subscribe` and `unsubscribe` methods accept an optional `needs_confirmation` parameter. It indicates whether the client should expect a confirmation from the API, which is used to aid the subscriptions' lifecycle management.
+
+```python
+ws_client.subscribe(channel='tr', data={'realtimeUpdatesOnly': True, 'days': 5}, needs_confirmation=True)
+```
 
 IBKR WebSocket API sends information back directly after subscribing - but only for some of its channels. Hence we can set `needs_confirmation=False` when subscribing to channels that don't send any confirmation.
 
@@ -221,13 +226,25 @@ Unsolicited:
 * `SYSTEM`
 * `NOTIFICATIONS`
 
-Note that by default the unsolicited messages are not redirected to `Queue` objects, but used internally by `IbkrWsClient` only. To access the unsolicited messages using the `QueueAccessor` interface, pass a list of `IbkrWsKey` as `unsolicited_channels_to_be_queued` argument when constructing the `IbkrWsClient`. Eg.:
+#### Requesting Unsolicited Queues
+
+Note that by default the unsolicited messages are not redirected to `Queue` objects, but used internally by `IbkrWsClient` only. 
+
+To access the unsolicited messages using the `QueueAccessor` interface, pass a list of `IbkrWsKey` as `unsolicited_channels_to_be_queued` argument when constructing the `IbkrWsClient`. Eg.:
 
 ```python
-IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
+ws_client = IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
+
+qa = ws_client.new_queue_accessor(IbkrWsKey.ERROR)
 ```
 
-`IbkrWsKey` enum also contain `confirms_subscribing` and `confirms_unsubscribing` properties that specify whether a particular channel sends confirmation data when subscribing and unsubscribing. These values are hard coded, hence should be used with caution should the IBKR WebSocket API change.
+#### Hard-coded Confirmations
+
+`IbkrWsKey` enum also contain `confirms_subscribing` and `confirms_unsubscribing` properties that specify whether a particular channel sends confirmation data when subscribing and unsubscribing. 
+
+These values are hard coded, hence should be used with caution should the IBKR WebSocket API change. 
+
+They are used when automatically deriving the `needs_confirmation` parameter if not provided to the `subscribe` or `unsubscribe` methods.
 
 # Health Monitoring
 
