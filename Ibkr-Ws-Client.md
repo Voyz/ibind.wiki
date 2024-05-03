@@ -155,11 +155,13 @@ ws_client.subscribe(channel='tr', data={'realtimeUpdatesOnly': True, 'days': 5},
 
 ### Receiving Confirmation
 
-The `subscribe` and `unsubscribe` methods accept `needs_confirmation` parameter (`True` by default). It indicates whether the client should expect a confirmation from the API, which is used to aid the subscriptions' lifecycle management.
+The `subscribe` and `unsubscribe` methods accept an optional `needs_confirmation` parameter. It indicates whether the client should expect a confirmation from the API, which is used to aid the subscriptions' lifecycle management.
 
 IBKR WebSocket API sends information back directly after subscribing - but only for some of its channels. Hence we can set `needs_confirmation=False` when subscribing to channels that don't send any confirmation.
 
 Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will expect a confirmation and attempt to re-subscribe if it is not received. Some channels in fact require two subscription requests to be sent before starting to send data, which is also facilitated by this confirmation and re-attempt functionality.
+
+The `IbkrWsClient` will derive whether a channel's subscription or unsubscription requires a confirmation if you don't explicitly specify it using the `needs_confirmation` argument.
 
 ## <a name="consuming-data"></a> Consuming Data
 
@@ -189,6 +191,8 @@ while True:
     # process data
     print(item)
 ```
+
+For simple cases, you can use the `IbkrWsClient.get(ibkr_ws_key:IbkrWsKey)` and `IbkrWsClient.empty(ibkr_ws_key:IbkrWsKey)` methods to utilise the `IbkrWsClient`'s default internal `QueueAccessor` objects. For production code, it is recommended to acquire a separate copy of `QueueAccessor` using `new_queue_accessor`.
 
 ### IbkrWsKeys
 
@@ -222,6 +226,8 @@ Note that by default the unsolicited messages are not redirected to `Queue` obje
 ```python
 IbkrWsClient(..., unsolicited_channels_to_be_queued=[IbkrWsKey.ERROR, IbkrWsKey.AUTHENTICATION_STATUS])
 ```
+
+`IbkrWsKey` enum also contain `confirms_subscribing` and `confirms_unsubscribing` properties that specify whether a particular channel sends confirmation data when subscribing and unsubscribing. These values are hard coded, hence should be used with caution should the IBKR WebSocket API change.
 
 # Health Monitoring
 
