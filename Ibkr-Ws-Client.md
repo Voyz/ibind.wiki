@@ -21,10 +21,7 @@ See [API Reference - IbkrWsClient][api-ibkr-ws-client] for more.
 See examples ["ws_01_basic"][ws_01_basic] and ["ws_02_intermediate"][ws_02_intermediate] which demonstrate various types of the WebSocket setup.
 
 ```python
-from ibind import IbkrWsKey, IbkrWsClient, ibind_logs_initialize
-
-# Initialise the logger
-ibind_logs_initialize(log_to_file=False)
+from ibind import IbkrWsKey, IbkrWsClient
 
 # Construct the client. Assumes IBIND_ACCOUNT_ID and IBIND_CACERT environment variables have been set.
 ws_client = IbkrWsClient(start=True)
@@ -37,18 +34,8 @@ ws_client.subscribe(channel=ibkr_ws_key.channel)
 
 # Wait for new items in the PNL queue.
 while True:
-    try:
-        while not ws_client.empty(ibkr_ws_key):
-            print(ws_client.get(ibkr_ws_key))
-
-    except KeyboardInterrupt:
-        print('KeyboardInterrupt')
-        break
-
-# Unsubscribe from the PNL channel and shutdown the client
-ws_client.unsubscribe(channel=ibkr_ws_key.channel)
-
-ws_client.shutdown()
+    while not ws_client.empty(ibkr_ws_key):
+        print(ws_client.get(ibkr_ws_key))
 ```
 
 # Using IbkrWsClient
