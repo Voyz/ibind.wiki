@@ -26,7 +26,7 @@ from ibind import IbkrWsKey, IbkrWsClient, ibind_logs_initialize
 # Initialise the logger
 ibind_logs_initialize(log_to_file=False)
 
-# Construct the client
+# Construct the client. Assumes IBIND_ACCOUNT_ID and IBIND_CACERT environment variables have been set.
 ws_client = IbkrWsClient(start=True)
 
 # Choose the WebSocket channel
