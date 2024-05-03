@@ -16,7 +16,6 @@
   * [unsubscribe](#client.ibkr_ws_client.IbkrWsClient.unsubscribe)
   * [get](#client.ibkr_ws_client.IbkrWsClient.get)
   * [empty](#client.ibkr_ws_client.IbkrWsClient.empty)
-  * [unsubscribe](#base.subscription_controller.SubscriptionController.unsubscribe)
   * [modify\_subscription](#base.subscription_controller.SubscriptionController.modify_subscription)
   * [recreate\_subscriptions](#base.subscription_controller.SubscriptionController.recreate_subscriptions)
   * [hard\_reset](#base.ws_client.WsClient.hard_reset)
