@@ -389,7 +389,7 @@ Arguments:
 ### search\_contract\_rules
 
 ```python
-def search_contract_rules(conid: int,
+def search_contract_rules(conid: str,
                           exchange: str = None,
                           is_buy: bool = None,
                           modify_order: bool = None,
@@ -400,7 +400,7 @@ Returns trading related rules for a specific contract and side.
 
 Arguments:
 
-- `conid` _Number_ - Contract identifier for the interested contract.
+- `conid` _str_ - Contract identifier for the interested contract.
 - `exchange` _str, optional_ - Designate the exchange you wish to receive information for in relation to the contract.
 - `is_buy` _bool, optional_ - Side of the market rules apply to. Set to true for Buy Orders, set to false for Sell Orders. Defaults to true or Buy side rules.
 - `modify_order` _bool, optional_ - Used to find trading rules related to an existing order.
