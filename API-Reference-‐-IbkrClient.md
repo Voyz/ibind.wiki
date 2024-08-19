@@ -736,14 +736,14 @@ Notes:
 
 ```python
 @ensure_list_arg('conids')
-def marketdata_unsubscribe(conids: OneOrMany[int]) -> List[Result]
+def marketdata_unsubscribe(conids: OneOrMany[str]) -> List[Result]
 ```
 
 Cancel market data for given conid(s).
 
 Arguments:
 
-- `conids` _OneOrMany[int]_ - Enter the contract identifier to cancel the market data feed. This can clear all standing market data feeds to invalidate your cache and start fresh.
+- `conids` _OneOrMany[str]_ - Enter the contract identifier to cancel the market data feed. This can clear all standing market data feeds to invalidate your cache and start fresh.
 
 <a id="client.ibkr_client_mixins.marketdata_mixin.MarketdataMixin.marketdata_unsubscribe_all"></a>
 
