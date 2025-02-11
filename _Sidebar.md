@@ -3,6 +3,7 @@
 **Setup**
   * [Installation][installation]
   * [Basic Concepts][basic-concepts]
+  * [OAuth 1.0a][oauth1a]
 
 **Usage**
   * [IBind Configuration][ibind-configuration]
@@ -20,6 +21,7 @@
 [home]: https://github.com/Voyz/ibind/wiki
 [installation]: https://github.com/Voyz/ibind/wiki/Installation
 [basic-concepts]: https://github.com/Voyz/ibind/wiki/Basic-Concepts
+[oauth1a]: https://github.com/Voyz/ibind/wiki/OAuth-1.0a
 [ibind-configuration]: https://github.com/Voyz/ibind/wiki/IBind-Configuration
 [ibkr-client]: https://github.com/Voyz/ibind/wiki/Ibkr-Client
 [ibkr-ws-client]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
