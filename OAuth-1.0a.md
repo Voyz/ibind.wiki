@@ -6,9 +6,8 @@ This page covers the OAuth 1.0a support in IBind.
 
 * [Enabling OAuth 1.0a](#enabling_oauth1a)
 * [Acquiring the DH Prime](#acquiring_dh_prime)
-* Using OAuth 1.0a in IBind
-* Init, maintenance and shutdown handler
-* Initialize brokerage session
+* [Using OAuth 1.0a in IBind](#using_oauth1a_in_ibind)
+* [Advanced OAuth 1.0a Configuration](#advanced_oauth1a_configuration)
 * OAuth 1.0a with IbkrWsClient for WebSockets
 * Examples
 * Mention OAuth 2.0
@@ -85,17 +84,15 @@ else:
 
 The result should be a hex string similar to this one:
 ```
-00f6220dbb372eb7b734ef426c3dc68014ad46d51b9423073f40a5dc747b0d12aac75490534b114186e8dc303c3ec
-392e4853e2c340131ba72082ecaaf6bf5777781620a661e95768dfe3d86292408f5d8d3e1f3e90a8096d18e8b8c1c
-42e0c074bbff6b9c16983f60559927538be1cd668d79411111def4d2094754cbdc28b82270bff75fedd2ffcf3eef6
-538877393587112d33abc449bfb7d4be8effa4460baf65986adc30f3cf2c38e4f633a3052e209bd6eb7680734031a
-12a7c982efdb222ed001a9bce460d1f3d32a845b70c3d383c7645a9962028585945f0a8baf0d2d544aafcc400461c
-c77ba67ccd2340c22adbcd4709b3b1d723b0fdd9539c95a83
+00f6220dbb372eb7b734ef426c3dc68014ad46d51b9423073f40a5dc747b0d12aac75490534b114186e8dc303c3ec392e4853e2c340131ba72082ecaaf6bf577778
+1620a661e95768dfe3d86292408f5d8d3e1f3e90a8096d18e8b8c1c42e0c074bbff6b9c16983f60559927538be1cd668d79411111def4d2094754cbdc28b82270bf
+f75fedd2ffcf3eef6538877393587112d33abc449bfb7d4be8effa4460baf65986adc30f3cf2c38e4f633a3052e209bd6eb7680734031a12a7c982efdb222ed001a
+9bce460d1f3d32a845b70c3d383c7645a9962028585945f0a8baf0d2d544aafcc400461cc77ba67ccd2340c22adbcd4709b3b1d723b0fdd9539c95a83
 ```
 
 ## <a name="using_oauth1a_in_ibind"></a> Using OAuth 1.0a in IBind
 
-In order to use OAuth 1.0a you're required to provide a number of parameters in either of the two ways:
+In order to use OAuth 1.0a you're required to provide a number of parameters in one of the two ways:
 
 - As environment variables
 - As constructor parameters of `IbkrClient` class
@@ -115,6 +112,11 @@ Set the following environment variables:
 1. The [DH Prime](#acquiring_dh_prime) extracted in previous section of this documentation
     - `IBIND_OAUTH1A_DH_PRIME`: The hex representation of the Diffie-Hellman prime.
 
+`IbkrClient` will automatically read these when constructed, no other setup is necessary.
+
+```python
+client = IbkrClient() # initializes OAuth from environment variables
+```
 
 ### Constructor parameters
 
@@ -134,9 +136,76 @@ client = IbkrClient(
 )
 ```
 
-Any parameters not specified programatically will be read from environment variables.
+Any parameters not specified programmatically will be read from environment variables.
+
+----
+
+Once correctly set up, you can utilise the `IbkrClient` class normally to communicate with the IBKR REST API:
+
+```python
+portfolio_accounts = client.portfolio_accounts().data
+```
+
+## <a name="advanced_oauth1a_configuration"></a> Advanced OAuth 1.0a Configuration
+
+Once the `IbkrClient` class is set up correctly - whether though environment variables or constructor parameters - it will automatically handle the remaining responsibilities of establishing and maintaining an OAuth 1.0a authentication with IBKR servers. This includes:
+
+* Changing the URL to IBKR OAuth 1.0a URL
+* Generating a live session token and validating it
+* Maintaining the connection active by repeatedly calling the `tickle` endpoint on an interval
+* Registering a `SIGINT` and `SIGTERM` shutdown handler that will call `logout` endpoint upon program termination
+* Calling `initialize_brokerage_session` endpoint in order to gain complete access to the IBKR API functionality
+
+The following subsections discuss how each of these automated behaviours can be customised.
+
+### OAuth 1.0a URL Customisation
+
+When communicating with IBKR using OAuth 1.0a the client should direct all requests to a URL provided by IBKR, currently: `https://api.ibkr.com/v1/api/`. 
+
+* You can change this default by modifying either `IBIND_OAUTH1A_REST_URL` env var or `OAuth1aConfig.oauth_rest_url` field.
+
+### Generating Live Session Token
+
+Once you are registered in the Self-Service portal, all authentication will begin with the `/live_session_token` endpoint. IBind will [generate][live_session_token], [validate][validate_live_session_token], store and use that token automatically for you. 
+
+* Set the `IBIND_INIT_OAUTH` env var or the `OAuth1aConfig.init_oauth` field to `False` to alter this behaviour.
+* This will skip the entire process of initialisation, allowing you to carry it out on your own.
+* Disabling initialisation also disables automatically carrying out maintenance and shutdown handling.
+
+### Maintaining The Connection
+
+In order to maintain the connection active, [IBKR recommends][ibkr-tickle] calling the `tickle` endpoint every 60 seconds. IBind provides a class called `Tickler` which will carry this task out automatically. 
+
+During initialisation `IbkrClient` will construct and start an instance of `Tickler`.
+
+* Set the `IBIND_MAINTAIN_OAUTH` env var or the `OAuth1aConfig.maintain_oauth` field to `False` to alter this behaviour.
+* This will skip the internal instantiation of `Tickler`, allowing you to either instantiate it yourself or call the `tickle` endpoint in your own fashion.
+* This functionality will not be carried out automatically if you've disabled initialisation altogether. You can enable it manually by calling `IbkrClient.start_tickler()` method.
+
+### Shutdown Handler
+
+During initialisation, IBind registers a signal handler for `SIGINT` and `SIGTERM` signals in order to call the `logout` endpoint and optionally stop the `Tickler` if it is running.
+
+* Set the `IBIND_SHUTDOWN_OAUTH` env var or the `OAuth1aConfig.shutdown_oauth` field to `False` to alter this behaviour.
+* This will prevent registering the signal handler, allowing you to handle logging out and stopping the `Tickler` in your own fashion.
+* This functionality will not be carried out automatically if you've disabled initialisation altogether. You can enable it manually by calling `IbkrClient.register_shutdown_handler()` method.
+
+### Initializing Brokerage Session
+
+The default session created using OAuth 1.0a authentication flow is considered 'uninitialized'. It allows you to access a limited scope of endpoints, however it will not cause any other currently logged in sessions to be closed - for example if you have TWS running with the same credentials. To fully utilize the API you need to [initialize the brokerage session][ibkr-initialize_brokerage_session] by calling `iserver/auth/ssodh/init` endpoint by using the `IbkrClient.initialize_brokerage_session()` method. Note that this will close any other currently logged in sessions.
+
+When using the CP Gateway, the session established seems to always be initialised by default, however when using OAuth 1.0a `IbkrClient` will handle calling that endpoint for you.
+
+* Set the `IBIND_INIT_BROKERAGE_SESSION` env var or the `OAuth1aConfig.init_brokerage_session` field to `False` to alter this behaviour.
+* This will prevent `IbkrClient.initialize_brokerage_session()` method from being called, allowing you to use the session as uninitialized or to initialize it in your own fashion.
+* This functionality will not be carried out automatically if you've disabled initialisation altogether. You can enable it manually by calling `IbkrClient.initialize_brokerage_session()` method.
+
 
 
 [ibeam]: https://github.com/Voyz/ibeam
 [ibkr-oauth1a]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#oauth-10a
 [openssl]: https://openssl-library.org/
+[live_session_token]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#lst
+[validate_live_session_token]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#validate-lst
+[ibkr-tickle]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#tickle
+[ibkr-initialize_brokerage_session]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#ssodh-init
