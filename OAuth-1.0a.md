@@ -8,7 +8,7 @@ This page covers the OAuth 1.0a support in IBind.
 * [Acquiring the DH Prime](#acquiring_dh_prime)
 * [Using OAuth 1.0a in IBind](#using_oauth1a_in_ibind)
 * [Advanced OAuth 1.0a Configuration](#advanced_oauth1a_configuration)
-* OAuth 1.0a with IbkrWsClient for WebSockets
+* [WebSockets with OAuth 1.0a](#websockets_with_oauth1a)
 * Examples
 * Mention OAuth 2.0
 
@@ -97,7 +97,7 @@ In order to use OAuth 1.0a you're required to provide a number of parameters in 
 - As environment variables
 - As constructor parameters of `IbkrClient` class
 
-### Environment variables 
+### Environment Variables 
 
 Set the following environment variables:
 
@@ -118,7 +118,7 @@ Set the following environment variables:
 client = IbkrClient() # initializes OAuth from environment variables
 ```
 
-### Constructor parameters
+### Constructor Parameters
 
 Alternatively, all OAuth parameters can be specified as parameters to `IbkrClient`, although cautions is advised in order to avoid exposing these credentials in your code base:
 
@@ -199,6 +199,23 @@ When using the CP Gateway, the session established seems to always be initialise
 * Set the `IBIND_INIT_BROKERAGE_SESSION` env var or the `OAuth1aConfig.init_brokerage_session` field to `False` to alter this behaviour.
 * This will prevent `IbkrClient.initialize_brokerage_session()` method from being called, allowing you to use the session as uninitialized or to initialize it in your own fashion.
 * This functionality will not be carried out automatically if you've disabled initialisation altogether. You can enable it manually by calling `IbkrClient.initialize_brokerage_session()` method.
+
+
+## <a name="websockets_with_oauth1a"></a> WebSockets With OAuth 1.0a
+
+Using WebSocket with OAuth1.0a requires an established OAuth 1.0a session. The `IbkrWsClient` will use an instance of `IbkrClient` to acquire the currently active session. 
+
+* If you exclusively use environment variables to set OAuth 1.0a up, the `IbkrWsClient` will automatically create a valid `IbkrClient` class which should handle the session initialisation for you.
+    ```python
+    ibkr_ws_client = IbkrWsClient() # initializes OAuth from environment variables
+    ```
+* If you'd like to use constructor parameters, first create an instance of `IbkrClient` that has been correctly set up for OAuth 1.0a, then pass it as `ibkr_client` argument to `IbkrWsClient`. Additionally, you'll need to specify the `use_oauth` and `access_token` parameters.
+    ```python
+    ibkr_client = IbkrClient(use_oauth=True, oauth_config=OAuth1aConfig(...))
+    ibkr_ws_client = IbkrWsClient(ibkr_client=ibkr_client, use_oauth=True, access_token='my_access_token')
+    ```
+
+When using OAuth 1.0a, the `IbkrWsClient` will also modify the URL to `wss://api.ibkr.com/v1/api/ws`, which you can customise by setting the `IBIND_OAUTH1A_WS_URL` env var.
 
 
 
