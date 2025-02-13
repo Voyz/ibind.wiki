@@ -1,15 +1,15 @@
 # Feature not fully released, documentation in progress...
 
-If you prefer to communicate with the Client Portal Web API without the need to start the CP Gateway (eg. through IBeam), you can use OAuth 1.0a.
+If you prefer to communicate with the Client Portal Web API without the need to start the CP Gateway (eg. through [IBeam][ibeam]), you can use [OAuth 1.0a][ibkr-oauth1a].
 
 This page covers the OAuth 1.0a support in IBind.
 
 * [Enabling OAuth 1.0a](#enabling_oauth1a)
 * [Acquiring the DH Prime](#acquiring_dh_prime)
-* Using OAuth in IBind
+* Using OAuth 1.0a in IBind
 * Init, maintenance and shutdown handler
 * Initialize brokerage session
-* OAuth with IbkrWsClient for WebSockets
+* OAuth 1.0a with IbkrWsClient for WebSockets
 * Examples
 * Mention OAuth 2.0
 
@@ -58,7 +58,9 @@ This page covers the OAuth 1.0a support in IBind.
 
 ## <a name="acquiring_dh_prime"></a> Acquiring the DH Prime
 
-Run this Python script to get the "DH Prime" needed for authentication:
+To use OAuth 1.0a, you'll need to provide a DH Prime extracted from the `dhparam.pem` file generated in the previous section.
+
+Run this Python script to extract the DH Prime:
 ```python
 import subprocess
 import re
@@ -91,4 +93,50 @@ The result should be a hex string similar to this one:
 c77ba67ccd2340c22adbcd4709b3b1d723b0fdd9539c95a83
 ```
 
+## <a name="using_oauth1a_in_ibind"></a> Using OAuth 1.0a in IBind
+
+In order to use OAuth 1.0a you're required to provide a number of parameters in either of the two ways:
+
+- As environment variables
+- As constructor parameters of `IbkrClient` class
+
+### Environment variables 
+
+Set the following environment variables:
+
+1. `IBIND_OAUTH1A_USE_OAUTH` set to `True`.
+1. `IBIND_OAUTH1A_CONSUMER_KEY`: The consumer key configured during the onboarding process. This uniquely identifies the project in the IBKR ecosystem.
+1. Private encryption and signature keys (note: private, not public):
+    - `IBIND_OAUTH1A_ENCRYPTION_KEY_FP`: The path to the private OAuth encryption key.
+    - `IBIND_OAUTH1A_SIGNATURE_KEY_FP`: The path to the private OAuth signature key.
+1. Access tokens from the portal:
+    - `IBIND_OAUTH1A_ACCESS_TOKEN`: OAuth access token generated in the self-service portal.
+    - `IBIND_OAUTH1A_ACCESS_TOKEN_SECRET`: OAuth access token secret generated in the self-service portal.
+1. The [DH Prime](#acquiring_dh_prime) extracted in previous section of this documentation
+    - `IBIND_OAUTH1A_DH_PRIME`: The hex representation of the Diffie-Hellman prime.
+
+
+### Constructor parameters
+
+Alternatively, all OAuth parameters can be specified as parameters to `IbkrClient`, although cautions is advised in order to avoid exposing these credentials in your code base:
+
+```python
+client = IbkrClient(
+    use_oauth=True,
+    oauth_config=OAuth1aConfig(
+        access_token='my_access_token',
+        access_token_secret='my_access_token_secret',
+        consumer_key='my_consumer_key',
+        dh_prime='my_dh_prime',
+        encryption_key_fp='my_encryption_key_fp',
+        signature_key_fp='my_signature_key_fp',
+    )
+)
+```
+
+Any parameters not specified programatically will be read from environment variables.
+
+
+[ibeam]: https://github.com/Voyz/ibeam
+[ibkr-oauth1a]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#oauth-10a
 [openssl]: https://openssl-library.org/
