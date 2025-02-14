@@ -4,8 +4,7 @@ This page covers the advanced concepts of using OAuth 1.0a with IBind.
 
 * [Advanced OAuth 1.0a Configuration](#advanced_oauth1a_configuration)
 * [WebSockets with OAuth 1.0a](#websockets_with_oauth1a)
-* Examples
-* Mention OAuth 2.0
+* [OAuth 2.0](#oauth2)
 
 ## <a name="advanced_oauth1a_configuration"></a> Advanced OAuth 1.0a Configuration
 
@@ -61,6 +60,35 @@ When using the CP Gateway, the session established seems to always be initialise
 * This will prevent `IbkrClient.initialize_brokerage_session()` method from being called, allowing you to use the session as uninitialized or to initialize it in your own fashion.
 * This functionality will not be carried out automatically if you've disabled initialisation altogether. You can enable it manually by calling `IbkrClient.initialize_brokerage_session()` method.
 
+### Example
+
+Following code snipped demonstrates how to configure the OAuth 1.0a setup and carry out the initialization manually:
+
+```python
+# create a client with all OAuth 1.0a initialization disabled
+client = IbkrClient(
+    use_oauth=True,
+    oauth_config=OAuth1aConfig(
+        init_oauth=False,
+        init_brokerage_session=False,
+        maintain_oauth=False,
+        shutdown_oauth=False,
+        ...
+    )
+)
+
+# manually generate a live session token (required)
+client.generate_live_session_token()
+
+# manually start the Tickler instance (optional)
+client.start_tickler()
+
+# manually register the shutdown handler (optional)
+client.register_shutdown_handler()
+
+# manually initialize the brokerage session (required for complete functionality)
+client.initialize_brokerage_session()
+```
 
 ## <a name="websockets_with_oauth1a"></a> WebSockets With OAuth 1.0a
 
@@ -78,7 +106,20 @@ Using WebSocket with OAuth1.0a requires an established OAuth 1.0a session. The `
 
 When using OAuth 1.0a, the `IbkrWsClient` will also modify the URL to `wss://api.ibkr.com/v1/api/ws`, which you can customise by setting the `IBIND_OAUTH1A_WS_URL` env var.
 
+
+## <a name="oauth2"></a> OAuth 2.0
+
+At the time of writing this, IBKR mentions availability of OAuth 2.0 however no documentation is made available on how to implement it. Some users with business type accounts [got access][oauth2-access] to it by talking to IBKR directly. If you learn how we could implement OAuth 2.0, please create a new issue and let us know.
+
+----
+#### Next
+
+Learn about [IBind Configuration][ibind-configuration].
+
+
 [live_session_token]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#lst
 [validate_live_session_token]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#validate-lst
 [ibkr-tickle]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#tickle
 [ibkr-initialize_brokerage_session]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#ssodh-init
+[ibind-configuration]: https://github.com/Voyz/ibind/wiki/IBind-Configuration
+[oauth2-access]: https://github.com/Voyz/ibind/pull/34#issuecomment-2630642031
