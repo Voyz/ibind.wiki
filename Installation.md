@@ -1,4 +1,4 @@
-# Install 
+## Install 
 
 Use `pip` to install IBind in your project.
 
@@ -6,22 +6,36 @@ Use `pip` to install IBind in your project.
 pip install ibind
 ```
 
-# Automate The Gateway
-You need to have a running Java-based [Client Portal Gateway][gateway] in order to successfully communicate with the IBKR CP Web API. 
+## Authentication
 
-We recommend using [IBeam][ibeam] to automate and simplify starting the Gateway and keeping it alive. 
+There currently are two ways you can authenticate with IBKR CP Web API:
 
-<p align="left">
-    <a id="ibeam" href="https://github.com/Voyz/ibeam">
-        <img src="https://github.com/Voyz/ibeam/blob/master/media/ibeam_logo.png" alt="IBeam logo" title="IBeam logo" width="300"/>
-    </a>
-</p>
+1. Using Client Portal Gateway
+1. Using OAuth 1.0a
 
-[IBeam][ibeam] (the authentication tool) is also built and maintained by the authors of IBind (this Python client library), and the two projects are meant to support one another.
+Learn more about which to choose in the [Authentication][authentication] page.
 
-# Verify the Installation
+## Core Functionality 
+IBind's core functionality consists of two client classes:
 
-Once you have an authenticated Gateway running, verify the IBind installation by running:
+* [`IbkrClient`][ibkr-client-docs] - for [IBKR REST API][ibkr-endpoints]
+  
+  Using the `IbkrClient` requires constructing it with appropriate arguments, then calling the API methods.
+
+* [`IbkrWsClient`][ibkr-ws-client-docs] - for [IBKR WebSocket API][ibkr-websockets]
+  
+  Using the `IbkrWsClient` involves handling three areas:
+
+  * Managing its lifecycle. It is asynchronous and it will run on a separate thread, hence we need to construct it, start it and then manage its lifecycle on the originating thread.
+  * Subscribing and unsubscribing. It is subscription-based, hence we need to specify which channels we want to subscribe to and remember to unsubscribe later.
+  * Consuming data. It uses a queue system, hence we need to access these queues and consume their data.
+
+Their usage differs substantially. Users are encouraged to familiarise themselves with the `IbkrClient` class first.
+
+
+## Verify the Installation
+
+Once you have an authenticated setup, verify the IBind installation by running:
 
 ```python
 from ibind import IbkrClient
@@ -32,12 +46,18 @@ print(IbkrClient().tickle())
 ----
 #### Next
 
-To get started, familiarise yourself with the [Basic Concepts][basic-concepts].
+To get started, familiarise yourself with the [Authentication][authentication].
 
 Above code snippet expects the Gateway URL to be the default `https://localhost:5000/v1/api/`, which may not be the case in your setup. You can learn more about configuring this and other settings in [IBind Configuration][ibind-configuration].
 
 [gateway]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#start-step-two-copyBtn
 [ibeam]: https://github.com/Voyz/ibeam
+[authentication]: https://github.com/Voyz/ibind/wiki/Authentication
+
+[ibkr-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Client
+[ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
+[ibkr-endpoints]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#endpoints
+[ibkr-websockets]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets
 
 [ibind-configuration]: https://github.com/Voyz/ibind/wiki/IBind-Configuration
 [basic-concepts]: https://github.com/Voyz/ibind/wiki/Basic-Concepts
