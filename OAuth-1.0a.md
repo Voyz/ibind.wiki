@@ -58,22 +58,9 @@ Run this Python script to extract the DH Prime:
 import subprocess
 import re
 
-# Run OpenSSL command to read DH parameters
-result = subprocess.run(["openssl", "dhparam", "-in", "dhparam.pem", "-text"], capture_output=True, text=True)
-
-# Extract the prime (P) value from the OpenSSL output
-match = re.search(r"prime:\s*((?:\s*[0-9a-fA-F:]+\s*)+)", result.stdout)
-
-if match:
-    # Extract the raw text containing hex values
-    prime_hex = match.group(1)
-
-    # Remove spaces, colons, and newlines to get a clean hexadecimal number
-    prime_hex_cleaned = re.sub(r"[\s:]", "", prime_hex)
-
-    print(prime_hex_cleaned)  # Final cleaned P value in hexadecimal
-else:
-    print("No prime (P) value found in the OpenSSL output.")
+result = subprocess.run(["openssl", "dhparam", "-in", "dhparam.pem", "-text"], capture_output=True, text=True).stdout
+match = re.search(r"(?:prime|P):\s*((?:\s*[0-9a-fA-F:]+\s*)+)", result)
+print(re.sub(r"[\s:]", "", match.group(1)) if match else "No prime (P) value found.")
 ```
 
 The result should be a hex string similar to this one:
