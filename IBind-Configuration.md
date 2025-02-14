@@ -29,6 +29,8 @@ Note:
 
 ### <a name="url-configuration"></a> URL configuration
 
+_Ignore this section if you're using OAuth 1.0a, as the its URL points at IBKR servers and will most likely not change._
+
 The client classes require a URL to the Client Portal Gateway. There are two ways of specifying it:
 
 #### 1. Provide the full URL through the `url` parameter, eg.: 
@@ -68,6 +70,8 @@ Note:
 * If no parameters are provided, the default `host`, `port`, and `base_route` values will be used.
 
 ### <a name="cacert-configuration"></a> CAcert configuration
+
+_Ignore this section if you're using OAuth 1.0a, as there is no need to use CA certificates._
 
 The Client Portal Gateway can be set up to use custom CAcerts. To communicate with it, the API client will need to use the same certificates.
 
