@@ -15,7 +15,7 @@ This page covers the basic OAuth 1.0a support in IBind.
 2. [openssl][openssl] installed.
 
 ### OAuth 1.0a Setup
-1. On your machine run the following commands:
+1. On your machine run the following commands, ensuring each generates a file:
     ```
     openssl genrsa -out private_signature.pem 2048
     openssl rsa -in private_signature.pem -outform PEM -pubout -out public_signature.pem
@@ -23,12 +23,12 @@ This page covers the basic OAuth 1.0a support in IBind.
     openssl rsa -in private_encryption.pem -outform PEM -pubout -out public_encryption.pem
     openssl dhparam -out dhparam.pem 2048
     ```
-1. Visit the IBKR OAuth setup page: https://ndcdyn.interactivebrokers.com/oauth/?loginType=1&action=OAUTH&clt=0#/configuration
+1. Visit the [IBKR OAuth setup page][ibkr-oauth-setup].
 1. Log in with your "live" credentials ("paper" credentials won't work)
 1. Read the terms and conditions
 1. You should now land on the OAuth setup page. At the time of writing this, it looks something like this:
 
-    [screenshot]
+    ![Image](https://github.com/user-attachments/assets/453abc2e-7faa-4b63-a904-f8214841dbb2)
 
 1. Fill out as follows:
     1. Consumer Key: A 9 character password **you** choose (it will convert any alpha characters to upper-case, valid characters are 0-9, A-Z)
@@ -41,7 +41,7 @@ This page covers the basic OAuth 1.0a support in IBind.
 1. Click the toggle switch at the top of the page for "Enable OAuth Access"
 
 ### Notes
-- It can take up to 24 hours for OAuth access to be established. [citation needed]
+- It can take [24 hours][24-hrs] for OAuth access to be established.
 - As noted on the [IBKR Web API documentation](https://www.interactivebrokers.com/campus/ibkr-api-page/web-api/#introduction-0):
 
 > Much of the Web API's Trading functionality is offered to our clients without any approval process, and the available features are determined primarily by the capabilities of a client's username and account(s).
@@ -134,7 +134,7 @@ client = IbkrClient(
 
 Any parameters not specified programmatically will be read from environment variables.
 
-----
+### Basic Usage
 
 Once correctly set up, you can utilise the `IbkrClient` class normally to communicate with the IBKR REST API:
 
@@ -142,11 +142,19 @@ Once correctly set up, you can utilise the `IbkrClient` class normally to commun
 portfolio_accounts = client.portfolio_accounts().data
 ```
 
-See [Advanced OAuth 1.0a][advanced-oauth1a] section if you'd like to learn more about customising the OAuth 1.0a setup.
+See ["rest_08_oauth"][rest_08_oauth] for an example of how to use OAuth 1.0a with IBind.
+
+----
+#### Next
+
+See [Advanced OAuth 1.0a][advanced-oauth1a] page to learn more about customising the OAuth 1.0a setup and how to use it with WebSockets.
 
 
 
 [ibeam]: https://github.com/Voyz/ibeam
 [ibkr-oauth1a]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#oauth-10a
-[openssl]: https://openssl-library.org/
+[openssl]: https://openssl-library.org
+[ibkr-oauth-setup]: https://ndcdyn.interactivebrokers.com/oauth/?loginType=1&action=OAUTH&clt=0#/configuration
+[24-hrs]: https://github.com/Voyz/ibind/pull/34#issuecomment-2574569590
 [advanced-oauth1a]: https://github.com/Voyz/ibind/wiki/Advanced-OAuth-1.0a
+[rest_08_oauth]: https://github.com/Voyz/ibind/blob/master/examples/rest_08_oauth.py
