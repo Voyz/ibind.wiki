@@ -88,6 +88,12 @@ f75fedd2ffcf3eef6538877393587112d33abc449bfb7d4be8effa4460baf65986adc30f3cf2c38e
 
 ## <a name="using_oauth1a_in_ibind"></a> Using OAuth 1.0a in IBind
 
+OAuth 1.0a support is an optional extension of IBind. To use it, first install its additional dependencies by running:
+
+```python
+pip install ibind[oauth]
+```
+
 In order to use OAuth 1.0a you're required to provide a number of parameters in one of the two ways:
 
 - As environment variables
