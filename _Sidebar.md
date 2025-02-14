@@ -2,7 +2,7 @@
 
 **Setup**
   * [Installation][installation]
-  * [Basic Concepts][basic-concepts]
+  * [Authentication][authentication]
   * [OAuth 1.0a][oauth1a]
   * [Advanced OAuth 1.0a][advanced-oauth1a]
 
@@ -21,7 +21,7 @@
 
 [home]: https://github.com/Voyz/ibind/wiki
 [installation]: https://github.com/Voyz/ibind/wiki/Installation
-[basic-concepts]: https://github.com/Voyz/ibind/wiki/Basic-Concepts
+[authentication]: https://github.com/Voyz/ibind/wiki/Authentication
 [oauth1a]: https://github.com/Voyz/ibind/wiki/OAuth-1.0a
 [advanced-oauth1a]: https://github.com/Voyz/ibind/wiki/Advanced-OAuth-1.0a
 [ibind-configuration]: https://github.com/Voyz/ibind/wiki/IBind-Configuration
