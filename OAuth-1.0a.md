@@ -1,5 +1,3 @@
-# Feature not fully released, documentation in progress...
-
 If you prefer to communicate with the Client Portal Web API without the need to start the CP Gateway (eg. through [IBeam][ibeam]), you can use [OAuth 1.0a][ibkr-oauth1a].
 
 This page covers the basic OAuth 1.0a support in IBind.
