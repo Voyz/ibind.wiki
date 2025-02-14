@@ -1,5 +1,3 @@
-# Feature not fully released, documentation in progress...
-
 This page covers the advanced concepts of using OAuth 1.0a with IBind.
 
 * [Advanced OAuth 1.0a Configuration](#advanced_oauth1a_configuration)
