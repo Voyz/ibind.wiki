@@ -6,7 +6,7 @@ There currently are two ways you can authenticate with IBKR CP Web API:
 Few observations to help you chose:
 * [Client Portal Gateway][gateway] has been available for longer and [IBeam][ibeam] greatly simplifies its setup and maintenance, making this a quicker solution to get started than OAuth 1.0a. 
 * However, using the Gateway comes with quirks of its own, as you may need to automate 2FA authentication for production, while the connection can sometimes become unstable.
-* [OAuth 1.0a][ibkr-oauth1a] is a more modern solution which removes needing to run the additional software.
+* [OAuth 1.0a][ibkr-oauth1a] is a more modern solution which removes the need to run the additional software.
 * Basic setup is more involved than that of setting up the Gateway, requiring you to generate, upload and download a bunch of keys. You also need to enable it and wait approximately 24 hours for it to be approved.
 * However, once set up correctly, it will likely be a more reliable solution.
 
