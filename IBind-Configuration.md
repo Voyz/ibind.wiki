@@ -91,11 +91,11 @@ A full and most up-to-date list of environment variables can be found in the [`v
 
 | Variable name | Default value | Description |
 | ---  | ----- | --- |
-| `LOG_TO_CONSOLE` | True | Whether logs should be streamed to the standard output. |
-| `LOG_LEVEL` | 'INFO' | The global log level for the StreamHandler. |
-| `LOG_FORMAT` | '%(asctime)s\|%(levelname)-.1s\| %(message)s' | Log format that is used by IBind |
-| `LOGS_DIR` | tempfile.gettempdir() | Directory of file logs produced. |
-| `LOG_TO_FILE` | True | Whether logs should be saved to a file. |
+| `IBIND_LOG_TO_CONSOLE` | True | Whether logs should be streamed to the standard output. |
+| `IBIND_LOG_LEVEL` | 'INFO' | The global log level for the StreamHandler. |
+| `IBIND_LOG_FORMAT` | '%(asctime)s\|%(levelname)-.1s\| %(message)s' | Log format that is used by IBind |
+| `IBIND_LOGS_DIR` | tempfile.gettempdir() | Directory of file logs produced. |
+| `IBIND_LOG_TO_FILE` | True | Whether logs should be saved to a file. |
 | `IBIND_REST_URL` | None | IBKR Client Portal Gateway's URL for REST API. |
 | `IBIND_WS_URL` | None | IBKR Client Portal Gateway's URL for WebSocket API. |
 | `IBIND_ACCOUNT_ID` | None | IBKR account ID to use. |
