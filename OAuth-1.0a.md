@@ -26,10 +26,10 @@ This page covers the basic OAuth 1.0a support in IBind.
 1. Read the terms and conditions
 1. You should now land on the OAuth setup page. At the time of writing this, it looks something like this:
 
-    ![Image](https://github.com/user-attachments/assets/453abc2e-7faa-4b63-a904-f8214841dbb2)
+    ![oauth1a_setup_page](https://github.com/user-attachments/assets/9d222fb9-700a-429c-b891-192341a9fc07)
 
 1. Fill out as follows:
-    1. Consumer Key: A 9 character password **you** choose (it will convert any alpha characters to upper-case, valid characters are 0-9, A-Z)
+    1. Consumer Key: A 9 character password **you** choose (it will convert any alpha characters to upper-case, valid characters are A-Z)
     1. Click "Save Key"
     1. Public Signing Key: Upload the `public_signature.pem` file generated in step 1
     1. Public Encryption Key: Upload the `public_encryption.pem` file generated in step 1
