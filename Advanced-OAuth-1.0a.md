@@ -109,6 +109,10 @@ When using OAuth 1.0a, the `IbkrWsClient` will also modify the URL to `wss://api
 
 At the time of writing this, IBKR mentions availability of OAuth 2.0 however no documentation is made available on how to implement it. Some users with business type accounts [got access][oauth2-access] to it by talking to IBKR directly. If you learn how we could implement OAuth 2.0, please create a new issue and let us know.
 
+IBKR support agent commented:
+
+> OAuth 2.0 access at Interactive Brokers is currently in a highly restrictive beta state and is only rolled out in case of absolute need for very unique Financial Advisor situations at this time. OAuth 2.0 is provided on an as-needed basis by our integration team when connecting with Interactive Brokers.
+
 ----
 #### Next
 
