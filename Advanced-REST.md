@@ -231,7 +231,10 @@ Observe that:
 * You can provide a `str` instead of `QuestionType` as key in order to answer questions that have not been previously observed.
 * You may chose to use `str` in every case, although `QuestionType` enum is preferred.
 
-If a question is found without an answer or the answer to the question is negative, an exception is raised.
+Note:
+* If a question is found without an answer or the answer to the question is negative, an exception is raised.
+* Only one place order request - either single order request or bracket orders request - can be carried out at a time. This limitation is dictated by the fact that for each order request a synchronous question-answer exchange needs to happen between the client and IBKR servers. Submitting multiple order requests would cause multiple exchanges to happen, causing the servers to error out.
+
 
 ----
 
@@ -279,7 +282,7 @@ The outcomes of `check_health` are:
 * `AttributeError` - `tickle` endpoint returned unexpected data.
 
 
-## <a name="pre-flight-requests"></a> Pre-flight Requests
+## <a name="pre-flight-requests"></a> Pre-Flight Requests
 
 A number of endpoints indicate that some type of pre-flight is required. A pre-flight request is an additional request that is required to be carried out before the actual request can be made. 
 
@@ -304,11 +307,12 @@ While it was considered to make IBind handle pre-flight requests automatically, 
 1. To increase transparency, making the user aware of the amount of requests being made, in order to avoid exceeding rate limits.
 2. To encourage users to learn about the pre-flight requests and their behaviour. Some endpoints require to be called several times to return correct data. IBind shouldn't provide false sense of _"taking care of it"_ by stating that it handles pre-flights automatically, encouraging users to blindly trust that all requests that needed to be made have been made.
 
-You can use the following code snippet as a basis for how repeated pre-flights could be implemented:
+Each pre-flight should be handled individually by your system. You can use the following code snippet as a basis for how repeated pre-flights could be implemented:
 
 ```python
 _DEFAULT_LIVE_ORDERS_FILTERS = ['submitted', 'pre_submitted', 'pending_submit']
 
+# use filters=[] to disable filters
 def get_live_orders(client: IbkrClient, filters: [str] = None):
     if filters is None:
         filters = _DEFAULT_LIVE_ORDERS_FILTERS
@@ -316,7 +320,7 @@ def get_live_orders(client: IbkrClient, filters: [str] = None):
     # this first request with force=True should ensure we get live data and not stale cached one.
     client.receive_brokerage_accounts()
     client.live_orders(filters, force=True)
-    ibkr_orders = client.live_orders()
+    ibkr_orders = client.live_orders(filters)
 
     attempt = 0
 
@@ -332,12 +336,28 @@ def get_live_orders(client: IbkrClient, filters: [str] = None):
     return ibkr_orders
 ```
 
-At the time of writing this, the pre-flights that we identified are:
+### <a name="list-of-pre-flights"></a> List Of Pre-Flights
+
+Based on the IBKR documentation at the time of writing this, we've identified the following pre-flights. Please create an issue if you think this list should be modified.
 
 * Search Algo Params by Contract ID
     * Call twice [needs confirmation]
 * Live Market Data Snapshot
-    * Call several times. There are cases where some fields are never returned. Test on your own.
+    * Call several times. There are cases where some fields are never returned. Run this field several times to observe which fields are returned.
+* Live Orders
+    * Call Receive Brokerage Accounts first
+    * Optionally, call this endpoint twice, first with force=True
+* Live Orders WebSocket
+    * Call Live Orders. 
+    * Note that if you call Live Orders with filters while this WebSocket is active, it will also start to return filtered data. [needs confirmation]
+* Cancel Order
+    * Call Receive Brokerage Accounts [needs confirmation]
+* Modify Order
+    * Call Receive Brokerage Accounts [needs confirmation]
+* Search SecDef information by conid
+    * Call Search Contract by Symbol [needs confirmation]
+* Order Status
+    * Switch Account (for multi-account structures such as Financial Advisors or linked-account structures only) [needs confirmation]
 
 
 ----
