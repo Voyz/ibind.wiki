@@ -10,7 +10,7 @@ class SessionMixin():
 
 In several cases, `IbkrClient` implements additional logic to allow more sophisticated interaction with the IBKR endpoints.
 
-The advanced API methods are:
+The advanced API topics are:
 
 * [security_stocks_by_symbol](#security_stocks_by_symbol) (contract mixin)
 * [stock_conid_by_symbol](#stock_conid_by_symbol) (contract mixin)
@@ -20,6 +20,7 @@ The advanced API methods are:
 * [place_order](#place_order) (order mixin)
 * [modify_order](#modify_order) (order mixin)
 * [check_health](#check_health) (session mixin)
+* [pre-flight requests](#pre-flight-requests)
 
 ## <a name="security_stocks_by_symbol"></a> security_stocks_by_symbol
 
@@ -307,7 +308,7 @@ While it was considered to make IBind handle pre-flight requests automatically, 
 1. To increase transparency, making the user aware of the amount of requests being made, in order to avoid exceeding rate limits.
 2. To encourage users to learn about the pre-flight requests and their behaviour. Some endpoints require to be called several times to return correct data. IBind shouldn't provide false sense of _"taking care of it"_ by stating that it handles pre-flights automatically, encouraging users to blindly trust that all requests that needed to be made have been made.
 
-Each pre-flight should be handled individually by your system. You can use the following code snippet as a basis for how repeated pre-flights could be implemented:
+Each pre-flight should be handled individually by your system. You can use the following code snippet as an inspiration for how repeated pre-flights could be implemented:
 
 ```python
 _DEFAULT_LIVE_ORDERS_FILTERS = ['submitted', 'pre_submitted', 'pending_submit']
