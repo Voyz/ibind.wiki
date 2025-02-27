@@ -278,6 +278,68 @@ The outcomes of `check_health` are:
 * `False` - something is wrong. We either cannot call the Gateway (in which case an additional log is produced) or the session is either competing, disconnected or unauthenticated.
 * `AttributeError` - `tickle` endpoint returned unexpected data.
 
+
+## <a name="pre-flight-requests"></a> Pre-flight Requests
+
+A number of endpoints indicate that some type of pre-flight is required. A pre-flight request is an additional request that is required to be carried out before the actual request can be made. 
+
+For example, the [`live_orders`][live-orders-docs] endpoint documentation states:
+
+> This endpoint requires a pre-flight request.
+
+While [Receive Brokerage Accounts][get-brokerage-accounts-docs] docs state:
+
+> Note this endpoint must be called before modifying an order or querying open orders.
+
+
+This indicates that to retrieve live orders we should call:
+
+```python
+client.receive_brokerage_accounts()
+client.live_orders()
+```
+
+While it was considered to make IBind handle pre-flight requests automatically, it was decided to refrain from doing so in most cases for two reasons:
+
+1. To increase transparency, making the user aware of the amount of requests being made, in order to avoid exceeding rate limits.
+2. To encourage users to learn about the pre-flight requests and their behaviour. Some endpoints require to be called several times to return correct data. IBind shouldn't provide false sense of _"taking care of it"_ by stating that it handles pre-flights automatically, encouraging users to blindly trust that all requests that needed to be made have been made.
+
+You can use the following code snippet as a basis for how repeated pre-flights could be implemented:
+
+```python
+_DEFAULT_LIVE_ORDERS_FILTERS = ['submitted', 'pre_submitted', 'pending_submit']
+
+def get_live_orders(client: IbkrClient, filters: [str] = None):
+    if filters is None:
+        filters = _DEFAULT_LIVE_ORDERS_FILTERS
+
+    # this first request with force=True should ensure we get live data and not stale cached one.
+    client.receive_brokerage_accounts()
+    client.live_orders(filters, force=True)
+    ibkr_orders = client.live_orders()
+
+    attempt = 0
+
+    # if there is no data, continue getting live orders
+    while ibkr_orders.data.get('snapshot', False) is False:
+        if attempt >= 20:
+            raise RuntimeError(f'Failed to get live orders after {attempt} attempts.')
+
+        ibkr_orders = client.live_orders(filters)
+        attempt += 1
+        time.sleep(0.25)
+
+    return ibkr_orders
+```
+
+At the time of writing this, the pre-flights that we identified are:
+
+* Search Algo Params by Contract ID
+    * Call twice [needs confirmation]
+* Live Market Data Snapshot
+    * Call several times. There are cases where some fields are never returned. Test on your own.
+
+
 ----
 #### Next
 
@@ -285,6 +347,8 @@ Learn about the [IbkrWsClient][ibkr-ws-client-docs].
 
 [place-order-docs]: https://ibkrcampus.com/ibkr-api-page/webapi-doc/#order-reply-messages
 [ibkr-ws-client-docs]: https://github.com/Voyz/ibind/wiki/Ibkr-Ws-Client
+[live-orders-docs]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#live-orders
+[get-brokerage-accounts-docs]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#get-brokerage-accounts
 
 [rest_03_stock_querying]: https://github.com/Voyz/ibind/blob/master/examples/rest_03_stock_querying.py
 [rest_04_place_order]: https://github.com/Voyz/ibind/blob/master/examples/rest_04_place_order.py
