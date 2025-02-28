@@ -21,8 +21,7 @@ This page covers the basic OAuth 1.0a support in IBind.
     openssl rsa -in private_encryption.pem -outform PEM -pubout -out public_encryption.pem
     openssl dhparam -out dhparam.pem 2048
     ```
-1. Visit the [IBKR OAuth setup page][ibkr-oauth-setup].
-1. Log in with your "live" credentials ("paper" credentials won't work)
+1. Visit the [IBKR OAuth setup page][ibkr-oauth-setup] and login to your account.
 1. Read the terms and conditions
 1. You should now land on the OAuth setup page. At the time of writing this, it looks something like this:
 
@@ -47,6 +46,7 @@ This page covers the basic OAuth 1.0a support in IBind.
 > Consequently, the majority of the Web API's Account Management functionality is not immediately available for client use without a review and approval by Interactive Brokers. We encourage our institutional clients to contact their Sales Representative for an introduction to this process and the considerations involved.
 
 - If you lose your Access Token and/or Access Token Secret, you can regenerate new ones, but you'll need to update your variables if you do as they will have changed.
+- If you want to set up OAuth 1.0a for your paper account, simply login using your paper credentials when accessing the Client Portal. Then go through the entire process in the same way as you would for the live account. It is advised to not use the same private and public keys between live and paper accounts, but to generate them separately for each account.
 
 
 ## <a name="acquiring_dh_prime"></a> Acquiring the DH Prime
