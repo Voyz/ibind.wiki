@@ -20,6 +20,8 @@ From IBKR support agent :
 
 > if the system detects that your account may be restricted
 
+It is meant to take up to 2 business days for the currency conversion to be settled. _Mar 2025_
+
 ## Subaccounts for Institutional Accounts
 
 _Feb 2025_
