@@ -88,7 +88,7 @@ In order to use OAuth 1.0a you're required to provide a number of parameters in 
 
 Set the following environment variables:
 
-1. `IBIND_OAUTH1A_USE_OAUTH` set to `True`.
+1. `IBIND_USE_OAUTH` set to `True`.
 1. `IBIND_OAUTH1A_CONSUMER_KEY`: The consumer key configured during the onboarding process. This uniquely identifies the project in the IBKR ecosystem.
 1. Private encryption and signature keys (note: private, not public):
     - `IBIND_OAUTH1A_ENCRYPTION_KEY_FP`: The path to the private OAuth encryption key.
