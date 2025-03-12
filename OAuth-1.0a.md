@@ -47,7 +47,7 @@ This page covers the basic OAuth 1.0a support in IBind.
 
 - If you lose your Access Token and/or Access Token Secret, you can regenerate new ones, but you'll need to update your variables if you do as they will have changed.
 - If you want to set up OAuth 1.0a for your paper account, simply login using your paper credentials when accessing the Client Portal. Then go through the entire process in the same way as you would for the live account. It is advised to not use the same private and public keys between live and paper accounts, but to generate them separately for each account.
-
+- The OAuth 1.0a implementation is based on code provided directly by IBKR. This implementation relies on the pyCrypto library, which is no longer actively maintained and has known security vulnerabilities. While this approach ensures compatibility with IBKR’s OAuth process, it may pose security risks. Users should be aware that IBKR has not provided an official update or alternative implementation. We have notified IBKR of the issue and will reassess if they release a more secure version. Until then, users should exercise caution when using OAuth 1.0a authentication via IBind, as we do not guarantee the security of this implementation. If security is a primary concern, consider alternative authentication methods where possible.
 
 ## <a name="acquiring_dh_prime"></a> Acquiring the DH Prime
 
