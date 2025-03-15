@@ -155,6 +155,23 @@ Contrarily, for channels that do provide a confirmation, `IbkrWsClient` will exp
 
 The `IbkrWsClient` will derive whether a channel's subscription or unsubscription requires a confirmation if you don't explicitly specify it using the `needs_confirmation` argument.
 
+### Conid In Channels
+
+Some WebSocket channels follow the `{channel}+{conid}` format, where `conid` is a unique contract identifier. For example, this format is essential for market data subscriptions and historical data retrieval. Both `IbkrWsClient` and IBKR servers treat each `channel+conid` pair as a unique subscription, ensuring correct data handling and unsubscription.
+
+Internally, `IbkrWsClient` manages subscriptions using these `{channel}+{conid}` strings to manage subscriptions to different conids within the same channel. However, not all data returned from the WebSocket includes `conid` that the exact subscription could be identified by. As a result, data is stored and made available in a single queue per channel, identified by a `IbkrWsKey`.
+
+To subscribe, users should include `conid` in the channel string, such as:
+
+```python
+ws_client.subscribe(channel=f'md+265598', data=subscription_data)
+```
+
+and use `IbkrWsKey` to retrieve data from appropriate queues.
+
+This pattern is currently under a review for an overhaul, please see: https://github.com/Voyz/ibind/issues/18
+
+
 ## <a name="consuming-data"></a> Consuming Data
 
 When valid WebSocket messages are received, the worker thread of `IbkrWsClient` processes these and stores them in appropriate [FIFO `Queue`][queue] objects.
