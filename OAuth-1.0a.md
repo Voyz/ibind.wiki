@@ -145,7 +145,7 @@ See [Advanced OAuth 1.0a][advanced-oauth1a] page to learn more about customising
 [ibeam]: https://github.com/Voyz/ibeam
 [ibkr-oauth1a]: https://www.interactivebrokers.com/campus/ibkr-api-page/cpapi-v1/#oauth-10a
 [openssl]: https://openssl-library.org
-[ibkr-oauth-setup]: https://ndcdyn.interactivebrokers.com/oauth/?loginType=1&action=OAUTH&clt=0#/configuration
+[ibkr-oauth-setup]: https://ndcdyn.interactivebrokers.com/sso/Login?action=OAUTH&RL=1&ip2loc=US
 [24-hrs]: https://github.com/Voyz/ibind/pull/34#issuecomment-2574569590
 [advanced-oauth1a]: https://github.com/Voyz/ibind/wiki/Advanced-OAuth-1.0a
 [rest_08_oauth]: https://github.com/Voyz/ibind/blob/master/examples/rest_08_oauth.py
