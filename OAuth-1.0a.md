@@ -72,6 +72,8 @@ f75fedd2ffcf3eef6538877393587112d33abc449bfb7d4be8effa4460baf65986adc30f3cf2c38e
 9bce460d1f3d32a845b70c3d383c7645a9962028585945f0a8baf0d2d544aafcc400461cc77ba67ccd2340c22adbcd4709b3b1d723b0fdd9539c95a83
 ```
 
+If you're running into Error 403 when uploading the dhparam.pem, note that the file line endings may cause it. Users have reported that running this code on either Windows or Linux seems to have helped. See [this issue](https://github.com/Voyz/ibind/issues/97) for more.
+
 ## <a name="using_oauth1a_in_ibind"></a> Using OAuth 1.0a in IBind
 
 OAuth 1.0a support is an optional extension of IBind. To use it, first install its additional dependencies by running:
