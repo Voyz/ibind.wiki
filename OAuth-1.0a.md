@@ -38,7 +38,7 @@ This page covers the basic OAuth 1.0a support in IBind.
 1. Click the toggle switch at the top of the page for "Enable OAuth Access"
 
 ### Notes
-- Some users have suggested that it can take [24 hours][24-hrs] for OAuth access to be established, however one user heard the following from the support agent: _'Please note that consumer keys will only be activated after the server restart each weekend.'_. It is advisable to wait until the following week for the activation, although feel free to check earlier in case your access is enabled sooner.
+- Some users have suggested that it can take [24 hours][24-hrs] for OAuth access to be established, however one user heard the following from the support agent: _'Please note that consumer keys will only be activated after the server restart each weekend.'_. It is advisable to wait until the following week for the activation, although feel free to check earlier in case your access is enabled sooner. Some users [commented](https://github.com/Voyz/ibind/issues/109#issuecomment-2900165679) that their activation took up to two weeks.
 - As noted on the [IBKR Web API documentation](https://www.interactivebrokers.com/campus/ibkr-api-page/web-api/#introduction-0):
 
 > Much of the Web API's Trading functionality is offered to our clients without any approval process, and the available features are determined primarily by the capabilities of a client's username and account(s).
