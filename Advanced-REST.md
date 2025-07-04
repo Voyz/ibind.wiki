@@ -282,6 +282,39 @@ The outcomes of `check_health` are:
 * `False` - something is wrong. We either cannot call the Gateway (in which case an additional log is produced) or the session is either competing, disconnected or unauthenticated.
 * `AttributeError` - `tickle` endpoint returned unexpected data.
 
+It is encouraged to call `check_health` in a loop to ensure a healthy connection. This is particularly important when using OAuth. 
+
+When it returns `False` the appropriate course of action depends on your setup:
+
+* IBeam - do nothing, wait for it to reauthenticate.
+* OAuth - call `stop()` and `init_oauth()` to reauthenticate.
+* CP Gateway - reauthenticate manually.
+
+An example health checking function that should be called repeatedly (eg. in a loop):
+
+```python
+# run this in a loop
+def handle_health_status(client:IbkrClient, use_oauth:bool=False) -> bool:
+    healthy = client.check_health()
+    if healthy:
+        _LOGGER.info(f'IBKR connection in good health: {client.check_health()}')
+        return True
+
+    _LOGGER.info(f'IBKR connection in bad health: {client.check_health()}')
+    if not use_oauth:
+        # Wait for a reconnect either from IBeam or manually.
+        return False
+        try:
+            client.stop_tickler()
+        except Exception as e:
+            _LOGGER.error(f'Error stopping tickler.')
+
+        try:
+            client.oauth_init(maintain_oauth=True, init_brokerage_session=True)
+        except Exception as e:
+            _LOGGER.error(f'Error reauthenticating with OAuth.')
+    return False
+```
 
 ## <a name="pre-flight-requests"></a> Pre-Flight Requests
 
