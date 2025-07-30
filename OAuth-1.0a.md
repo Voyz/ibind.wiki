@@ -50,6 +50,12 @@ This page covers the basic OAuth 1.0a support in IBind.
 - The OAuth 1.0a implementation is based on code provided directly by IBKR. This implementation relies on the pyCrypto library, which is no longer actively maintained and has known security vulnerabilities. While this approach ensures compatibility with IBKR’s OAuth process, it may pose security risks. Users should be aware that IBKR has not provided an official update or alternative implementation. We have notified IBKR of the issue and will reassess if they release a more secure version. Until then, users should exercise caution when using OAuth 1.0a authentication via IBind, as we do not guarantee the security of this implementation. If security is a primary concern, consider alternative authentication methods where possible.
 - IBKR has advised some users to ensure they use the US IBKR domain when setting up OAuth: https://ndcdyn.interactivebrokers.com/sso/Login?action=OAUTH&RL=1&ip2loc=US. See [this comment](https://github.com/Voyz/ibind/issues/49#issuecomment-2768420813) for more.
 
+### OAuth 1.0a on Individual Accounts
+
+Despite the website and some IBKR support agents claiming otherwise, indeed  it seems to be possible to use OAuth 1.0a on individual accounts. Many individual account users reported successfully registering both live and paper credentials for OAuth 1.0a. This is what one API support agent said in this regard:
+
+> I’m not aware of any technical limitations which would prevent an individual accountholder from accessing the OAuth 1.0a self-service portal (in either paper/live mode)
+
 ## <a name="acquiring_dh_prime"></a> Acquiring the DH Prime
 
 To use OAuth 1.0a, you'll need to provide a DH Prime extracted from the `dhparam.pem` file generated in the previous section.
