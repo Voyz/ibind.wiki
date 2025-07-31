@@ -121,6 +121,8 @@ We subscribe to this channel using `IbkrWsClient` in the following fashion:
 ```python
 ws_client.subscribe(channel='or', data=None)
 ```
+Note:
+* Live Order Updates channel is heavily compromised by usage of Live Orders endpoint with filters. See [Missing Order Updates][missing-order-updates] section in Advanced WebSocket page.
 
 ### Trades Data example
 Let's look at another example, this time subscribing to the [Trades Data][trades-data-api] channel which accepts additional arguments:
@@ -269,6 +271,7 @@ Learn about the [Advanced WebSocket][advanced-websocket].
 
 [ibind-configuration-construction-parameters]: https://github.com/Voyz/ibind/wiki/IBind-Configuration#-constructor-parameters
 [advanced-websocket]: https://github.com/Voyz/ibind/wiki/Advanced-WebSocket
+[missing-order-updates]: https://github.com/Voyz/ibind/wiki/Advanced-WebSocket#-missing-order-updates
 [ibkr-websocket]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#websockets 
 [live-order-updates-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-order-updates-sub
 [trades-data-api]: https://ibkrcampus.com/ibkr-api-page/cpapi-v1/#ws-trades-sub
