@@ -40,4 +40,23 @@ From IBKR support agent:
 
 > There would not be any difference to how you normally trade. You will be able to see both accounts on the TWS and would be able to chose which account to place a trade on.
 
+
+## Contacting IBKR Support
+
+_Nov 2025_
+
+IBKR seems to only keep 7 days worth of logs on their end. Report issues fast and urge them to act.
+
+From IBKR support agent:
+
+> I understand this connectivity issue is impacting your ability to use the Client Portal Gateway effectively.
+> 
+> Unfortunately, I'm unable to investigate this specific error at this time because our system logs are only preserved for 7 days.
+> 
+> To help resolve your connectivity issue going forward, I'd recommend to either try reproducing the error to generate a fresh error reference within our log retention period or wait until it appears again
+> 
+> If the Issue persists - contact our support team immediately when you encounter the error again so we can investigate while the logs are still available.
+> 
+> I apologize for any inconvenience this limitation may cause. Our log retention policy ensures system performance, but I understand it can complicate troubleshooting older issues. Please don't hesitate to reach out again if you encounter this problem with a more recent timestamp.
+
 [issues]: https://github.com/Voyz/ibind/issues
