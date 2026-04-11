@@ -21,7 +21,12 @@ This page covers the basic OAuth 1.0a support in IBind.
     openssl rsa -in private_encryption.pem -outform PEM -pubout -out public_encryption.pem
     openssl dhparam -out dhparam.pem 2048
     ```
-1. Visit the [IBKR OAuth setup page][ibkr-oauth-setup] and login to your account.
+1. Visit the [IBKR OAuth setup page][ibkr-oauth-setup] and login to your account.  
+   If the above link takes you to a different version of IBKR than you use in your location then instead do the following:  
+   a) Go to your local IBKR login page but don't log in.  
+   b) Add the following parameter at the end of the URL `&action=OAUTH` and hit enter to navigate  
+   c) Login normally
+
 1. Read the terms and conditions
 1. You should now land on the OAuth setup page. At the time of writing this, it looks something like this:
 
